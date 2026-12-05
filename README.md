@@ -54,7 +54,7 @@ These are hypotheses to test in a pilot, not results:
   3. **Evidence replaced:** fictional Guarantee B meets the reviewed amount. Its expiry still needs its own check.
 - **Try a scenario:** enter `1,14,999` (or `১,১৪,৯৯৯`) to see **Tk 1 short**, then Reset.
 - **Case files:** review tiles that change every 2 seconds, with a pause button.
-- **AI** (header tab): "How the AI reads a tender" is an animated, **simulated** walkthrough. The planned AI reads the amendment, quotes each candidate amount with its source ID, code checks the quote and lot, the digits-versus-words conflict goes to a person, and a rule computes the Tk 15,000 gap. **Trace this amount** opens a step-by-step trace, including a Bangla scan example where a damaged digit is sent for review. No AI model runs in this mockup. The real extractor is built after 11 December 2026, 12:00.
+- **AI** (header tab): "How the AI reads a tender" is an animated, **simulated** walkthrough. The planned AI reads the amendment, quotes each candidate amount with its source ID, code checks the quote and lot, the digits-versus-words conflict goes to a person, and a rule computes the Tk 15,000 gap. It loops for as long as the section is on screen. Use **Pause**, **Replay**, or **Finish?** to jump straight to the completed final scene. **Trace this amount** opens a step-by-step trace, including a Bangla scan example where a damaged digit is sent for review. No AI model runs in this mockup. The real extractor is built after 11 December 2026, 12:00.
 - **Header toggles:** **EN / BN** switches the whole site, demo and tutorial included, between English and Bangla. The theme switch toggles light and dark, and the first visit follows your system setting. Both choices are remembered.
 - **Footer:** About explains the goal, and Help has a guide for each type of user.
 
@@ -79,7 +79,7 @@ Under the competition rules, backend, database, API and AI code is built only af
 ## AI tools used (rulebook 7.2)
 
 - **Codex (OpenAI):** main builder. Wrote the HTML, CSS and JavaScript, the SVG logo and the fictional example text.
-- **Claude (Anthropic):** final reviewer. Also built the later fixes and features while Codex was unavailable on 5 December 2026: the tutorial, the header navigation, the pen pointer, the intro animation, the Bangla translation and the dark theme.
+- **Claude (Anthropic):** final reviewer. Also built the later fixes and features while Codex was unavailable on 5 December 2026: the tutorial, the header navigation, the pen pointer, the intro animation, the Bangla translation, the dark theme, and the looping AI walkthrough with its Finish button.
 - **GitHub Copilot:** first reviewer.
 - **Gemini (Google)** and **GitHub Copilot:** suggestions while the idea was being refined.
 
