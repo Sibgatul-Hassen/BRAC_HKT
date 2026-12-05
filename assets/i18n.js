@@ -7,6 +7,56 @@
 
   // English text → Bangla. Keys must match the English exactly.
   const STR = {
+    // Animated AI prototype and source trace.
+    "S-14 · Correction paragraph": "S-14 · সংশোধনী অনুচ্ছেদ",
+    "S-15 · Published lot table": "S-15 · প্রকাশিত লটের সারণি",
+    "S-12 · Revised row · digits": "S-12 · সংশোধিত সারি · অঙ্কে",
+    "S-13 · Same row · words": "S-13 · একই সারি · কথায়",
+    "Illustrated AI extraction": "নমুনা এআই নিষ্কাশন",
+    "Tender security amount": "দরপত্র জামানতের পরিমাণ",
+    "The selected field belongs to Lot 1, clause ITT 30.1. Keep both pieces of source text with the field.": "নির্বাচিত তথ্যটি লট ১-এর আইটিটি ৩০.১ ধারার। অঙ্ক ও কথায় লেখা দুটি উৎসাংশই এর সঙ্গে রাখুন।",
+    "Lot 1 · ITT 30.1 · BDT": "লট ১ · আইটিটি ৩০.১ · টাকা",
+    "BDT": "টাকা",
+    "Normalized readings": "একই এককে প্রকাশিত মান",
+    "S-12 · From digits": "S-12 · অঙ্ক থেকে",
+    "S-13 · From words": "S-13 · কথা থেকে",
+    "Quote located · Lot 1 matches": "উদ্ধৃতি পাওয়া গেছে · লট ১ মিলেছে",
+    "Source conflict · Select either reading to see its cited wording.": "উৎসে অমিল · যেকোনো মান বেছে নিলে তার উৎসাংশ দেখবেন।",
+    "Human review": "মানুষের পর্যালোচনা",
+    "The discrepancy stays open.": "উৎসের অমিলটি বহাল থাকে।",
+    "The correction and lot table support Tk 1,15,000. A bid lead can record that working amount or leave the item unresolved.": "সংশোধনী ও লটের সারণি ১,১৫,০০০ টাকা সমর্থন করে। পর্যালোচক এই মানটি গ্রহণ করতে পারেন অথবা সিদ্ধান্ত স্থগিত রাখতে পারেন।",
+    "Next, the amount rule compares the chosen value with the fictional guarantee. Expiry is a separate check.": "এরপর নিয়ম অনুযায়ী নির্বাচিত মানের সঙ্গে কাল্পনিক গ্যারান্টির অঙ্ক তুলনা করা হয়। মেয়াদ আলাদাভাবে যাচাই করতে হয়।",
+    "Official excerpts · sample span IDs": "সরকারি উদ্ধৃতি · নমুনা অংশের আইডি",
+    "Amendment 1 · ITT 30.1": "সংশোধনী ১ · আইটিটি ৩০.১",
+    "Official notice (new tab)": "সরকারি বিজ্ঞপ্তি (নতুন ট্যাব)",
+    "Fictional scan · separate example": "কাল্পনিক স্ক্যান · আলাদা উদাহরণ",
+    "Clear scan": "স্পষ্ট স্ক্যান",
+    "Damaged digit": "অস্পষ্ট অঙ্ক",
+    "Illustrated OCR output": "ওসিআর-এর নমুনা ফলাফল",
+    "115000 BDT": "১১৫০০০ টাকা",
+    "One digit is unreadable. The amount stays unknown until someone checks the original.": "একটি অঙ্ক পড়া যাচ্ছে না। মূল নথি যাচাই না করা পর্যন্ত পরিমাণ অজানা থাকবে।",
+    "The Bangla digits are transcribed and normalized into a numeric amount. The real tender notice in this demo is HTML.": "বাংলা অঙ্কগুলো পড়ে একটি সংখ্যামানে রূপান্তর দেখানো হয়েছে। এই ডেমোর আসল দরপত্র বিজ্ঞপ্তিটি এইচটিএমএল।",
+    "OCR example": "ওসিআর উদাহরণ",
+    "Step ": "ধাপ ",
+    "Read a Bangla amount": "বাংলা অঙ্কে লেখা পরিমাণ পড়ুন",
+    "Close AI trace": "এআই উৎস অনুসরণ বন্ধ করুন",
+    "Trace this amount": "অঙ্কটির উৎস দেখুন",
+    "HOW IT WILL WORK": "যেভাবে কাজ করবে",
+    "Simulated · no AI runs in this mockup": "সিমুলেশন · এই নমুনায় এআই চলে না",
+    "An animated preview of how the planned AI finds evidence for a bidder to review.": "প্রস্তাবিত এআই কীভাবে দরদাতার পর্যালোচনার জন্য উৎস খুঁজবে, তার অ্যানিমেটেড উদাহরণ।",
+    "Choose a trace": "উদাহরণ বেছে নিন",
+    "Tender clause": "দরপত্রের ধারা",
+    "Bangla scan": "বাংলা স্ক্যান",
+    "Replay motion": "আবার দেখুন",
+    "Return to clause": "ধারায় ফিরুন",
+    "Continue to my review": "আমার পর্যালোচনায় যান",
+    "Locate the security clause": "জামানতের ধারা খুঁজুন",
+    "Compare the two readings": "অঙ্ক ও কথার অমিল দেখুন",
+    "Choose the review basis": "পর্যালোচনার ভিত্তি বাছুন",
+    "See the AI trace": "এআই কীভাবে কাজ করবে দেখুন",
+    "AI": "এআই",
+    "How the AI reads a tender": "এআই কীভাবে দরপত্র পড়বে",
+    "Follow a cited amount from the amendment to the bidder’s decision.": "সংশোধনীর উদ্ধৃত অঙ্ক থেকে দরদাতার সিদ্ধান্ত পর্যন্ত ধাপগুলো দেখুন।",
     // Page and header
     "TenderLens BD — Start with what changed": "টেন্ডারলেন্স বিডি — যা বদলেছে, সেখান থেকে শুরু",
     "Skip to content": "মূল অংশে যান",
@@ -24,6 +74,7 @@
     "Read the amended clause beside the evidence it affects. TenderLens helps small suppliers in Bangladesh see which document to revisit before they bid.": "সংশোধিত ধারাটি পড়ুন, পাশেই দেখুন কোন প্রমাণপত্রে এর প্রভাব পড়ে। টেন্ডারলেন্স বাংলাদেশের ছোট সরবরাহকারীদের দরপত্র জমার আগে বুঝতে সাহায্য করে কোন কাগজটি আবার দেখতে হবে।",
     "Try the case": "কেসটি চালিয়ে দেখুন",
     "Preview the amendment": "সংশোধনীটি দেখুন",
+    "See the change first. Keep the decision in human hands.": "পরিবর্তনটি আগে দেখুন। সিদ্ধান্ত থাকুক মানুষের হাতে।",
     "Public source preview, tender 1355954": "সরকারি উৎসের পূর্বরূপ, দরপত্র ১৩৫৫৯৫৪",
     "Department of Social Services": "সমাজসেবা অধিদফতর",
     "Lot 1": "লট ১",
@@ -49,6 +100,10 @@
     "Amendment": "সংশোধনী",
     "Review state": "পর্যালোচনার অবস্থা",
     "Bangla guidance": "বাংলা নির্দেশনা",
+    "Next step": "পরের পদক্ষেপ",
+    "Tk 15,000 more needed": "আরও ১৫,০০০ টাকা প্রয়োজন",
+    "Check the guarantee expiry separately": "ব্যাংক গ্যারান্টির মেয়াদ আলাদাভাবে যাচাই করুন",
+    "The amount alone is not enough": "শুধু পরিমাণ মিললেই যথেষ্ট নয়",
     "Validity": "মেয়াদ",
     "My evidence": "আমার প্রমাণপত্র",
     "Handoff report": "হস্তান্তর প্রতিবেদন",
@@ -285,9 +340,7 @@
     "hero-title": "দরপত্র বদলেছে।<br><em>শুরু হোক সেখান থেকেই।</em>",
     "paper-meta": "দরপত্র ১৩৫৫৯৫৪ <span>সংশোধনী ০১</span>",
     "about-goal": "<strong>আমাদের চূড়ান্ত লক্ষ্য</strong><br>প্রথমবারের ও ছোট দরদাতারা যেন সমান সুযোগে সরকারি চুক্তির জন্য প্রতিযোগিতা করতে পারেন। এই কাজ ছোট উদ্যোগের বিকাশ নিয়ে জাতিসংঘের টেকসই উন্নয়ন লক্ষ্যমাত্রা ৮.৩-কে সমর্থন করে।",
-    "case-note": "<strong>ডেমো · নমুনা ফলাফল</strong><br>কাল্পনিক দরদাতার উদাহরণে ১,০০,০০০ টাকার গ্যারান্টি ১,১৫,০০০ টাকার কার্যকর পরিমাণের চেয়ে ১৫,০০০ টাকা কম পড়বে। মেয়াদ আলাদাভাবে যাচাই করতে হবে।",
-    // In Bangla mode the Bangla tagline becomes its English counterpart.
-    "tagline": "See the change first. Keep the decision in human hands."
+    "case-note": "<strong>ডেমো · নমুনা ফলাফল</strong><br>কাল্পনিক দরদাতার উদাহরণে ১,০০,০০০ টাকার গ্যারান্টি ১,১৫,০০০ টাকার কার্যকর পরিমাণের চেয়ে ১৫,০০০ টাকা কম পড়বে। মেয়াদ আলাদাভাবে যাচাই করতে হবে।"
   };
 
   const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
@@ -306,7 +359,6 @@
       const key = el.dataset.i18n;
       const en = el.dataset.en;
       el.innerHTML = lang === "bn" ? (key ? HTML[key] ?? en : tr(en.trim())) : en;
-      if (key === "tagline") el.lang = lang === "bn" ? "en" : "bn";
     });
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
       if (el.dataset.enAria === undefined) el.dataset.enAria = el.getAttribute("aria-label") || "";

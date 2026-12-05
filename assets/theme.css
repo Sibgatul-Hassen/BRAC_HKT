@@ -28,6 +28,10 @@
 .th-s1{left:10px;top:8px}.th-s2{left:19px;top:19px;width:2px;height:2px}.th-s3{left:8px;top:21px;width:2px;height:2px}
 .theme-toggle:hover .th-track{border-color:var(--muted)}
 
+/* ---------- "Trace this amount" on the source sheet: dark button in light theme (the dark theme keeps the light paper button). ---------- */
+html:not([data-theme="dark"]) .tw-root .tw-paper .tw-btn[data-tw-action="trace"]{background:#173333;border-color:#173333;color:#fffdf3}
+html:not([data-theme="dark"]) .tw-root .tw-paper .tw-btn[data-tw-action="trace"]:hover{background:#315b4b;border-color:#315b4b;color:#fffdf3}
+
 /* ---------- Logo: colours follow the theme, with a short turn on every switch ---------- */
 .mk-bg{fill:var(--mark-bg);transition:fill .5s ease}
 .mk-fg{fill:var(--mark-fg);transition:fill .5s ease}
@@ -41,6 +45,8 @@ html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{transition:
 /* ---------- Header layout with the toggles ---------- */
 @media (min-width:861px) and (max-width:1180px),(max-width:560px){.header-actions .demo-label{display:none}}
 @media (max-width:1100px){.site-nav a{padding:0 9px}}
+/* Five tabs on a phone: tighter padding and type so they fit without sideways scrolling. */
+@media (max-width:480px){.site-nav ul{gap:0}.site-nav a{padding:0 6px;font-size:.84rem}}
 
 /* ================= Dark theme ================= */
 html[data-theme="dark"]{color-scheme:dark;--ink:#e8efe6;--muted:#a9bcb3;--line:#2b443f;--paper:#0e1b1a;--mark-bg:#f3d54b;--mark-fg:#173333}
@@ -99,7 +105,10 @@ html[data-theme="dark"] .tt-dots button::after{background:#6f8a80}
 
 /* Workspace */
 html[data-theme="dark"] .tw-root{--tw-ink:#e8efe6;--tw-mid:#a9bcb3;--tw-line:#2b443f;--tw-teal:#9fcab0;--tw-paper:#142725;--tw-tint:#1a302d}
-html[data-theme="dark"] .tw-root :is(.tw-paper,.tw-report){--tw-ink:#173333;--tw-mid:#495f58;--tw-line:#c7d1ce;--tw-teal:#315b4b;color:#173333}
+html[data-theme="dark"] .tw-root :is(.tw-paper,.tw-report){--tw-ink:#173333;--tw-mid:#495f58;--tw-line:#c7d1ce;--tw-teal:#315b4b;--tw-paper:#fffdf3;color:#173333}
+/* Buttons on the light source sheet keep light-paper colours, including hover. The same goes for the AI trace's light source paper. */
+html[data-theme="dark"] .tw-root :is(.tw-paper,.tw-report) :is(.tw-btn,.tw-close):hover{background:#e9eeea;border-color:#849a99;color:#173333}
+html[data-theme="dark"] .ai-trace .at-paper{--at-base:#fffdf3;--at-action:#2f5b4c;--at-on-action:#fffdf3;--at-focus:#805000}
 html[data-theme="dark"] .tw-root .tw-demo{color:#5a4500}
 html[data-theme="dark"] .tw-root :is(.tw-btn,.tw-close):hover{background:#1f3835;border-color:#4d6b65}
 html[data-theme="dark"] .tw-root .tw-btn-primary{background:#f3d54b;border-color:#f3d54b;color:#13201f}

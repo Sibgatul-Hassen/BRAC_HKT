@@ -36,7 +36,8 @@
     try { localStorage.setItem(THEME_KEY, next); } catch { /* storage blocked: this visit only */ }
     turnMark();
     const apply = () => paintTheme(next);
-    if (reduce.matches || typeof document.startViewTransition !== "function") {
+    if (reduce.matches) { apply(); return; } // reduced motion: switch instantly, no fade (CP-R3-4)
+    if (typeof document.startViewTransition !== "function") {
       // Fallback: a short colour cross-fade.
       root.classList.add("theme-fade");
       apply();

@@ -15,22 +15,28 @@
         if (theme !== "dark" && theme !== "light") theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         root.dataset.theme = theme;
         if (localStorage.getItem("tenderlens-lang") === "bn") root.lang = "bn";
-      } catch (e) { root.dataset.theme = "light"; }
+      } catch (e) {
+        /* Storage unavailable: still follow the system theme (CP-R3-5). */
+        root.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
     })();
   </script>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=r3b">
-  <script src="assets/i18n.js?v=r3b" defer></script>
-  <script src="app.js?v=r3b" defer></script>
-  <script src="assets/round.js?v=r3b" defer></script>
-  <link rel="stylesheet" href="assets/round.css?v=r3b">
-  <link rel="stylesheet" href="assets/exhibit.css?v=r3b">
-  <link rel="stylesheet" href="assets/workspace.css?v=r3b">
-  <link rel="stylesheet" href="assets/tour.css?v=r3b">
-  <link rel="stylesheet" href="assets/pen.css?v=r3b">
-  <link rel="stylesheet" href="assets/theme.css?v=r3b">
-  <script src="assets/pen.js?v=r3b" defer></script>
-  <script src="assets/prefs.js?v=r3b" defer></script>
+  <link rel="stylesheet" href="styles.css?v=r4h">
+  <script src="assets/i18n.js?v=r4h" defer></script>
+  <script src="app.js?v=r4h" defer></script>
+  <script src="assets/round.js?v=r4h" defer></script>
+  <link rel="stylesheet" href="assets/round.css?v=r4h">
+  <link rel="stylesheet" href="assets/exhibit.css?v=r4h">
+  <link rel="stylesheet" href="assets/workspace.css?v=r4h">
+  <link rel="stylesheet" href="assets/tour.css?v=r4h">
+  <link rel="stylesheet" href="assets/pen.css?v=r4h">
+  <link rel="stylesheet" href="assets/theme.css?v=r4h">
+  <link rel="stylesheet" href="assets/trace.css?v=r4h">
+  <link rel="stylesheet" href="assets/ai.css?v=r4h">
+  <script src="assets/trace.js?v=r4h" defer></script>
+  <script src="assets/pen.js?v=r4h" defer></script>
+  <script src="assets/prefs.js?v=r4h" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n>Skip to content</a>
@@ -45,6 +51,7 @@
         <li><a href="#intro" data-nav="intro" data-i18n>Overview</a></li>
         <li><a href="#idea" data-nav="idea" data-i18n>The idea</a></li>
         <li><a href="#inside-review" data-nav="inside-review" data-i18n>Case files</a></li>
+        <li><a href="#ai" data-nav="ai" data-i18n>AI</a></li>
         <li><a href="#workbench" data-nav="workbench" data-i18n>Demo case</a></li>
       </ul>
     </nav>
@@ -93,7 +100,7 @@
           <a class="button button-dark" href="#workbench" data-i18n>Try the case</a>
           <button class="intro-guide" type="button" data-open-modal="case" data-i18n>Preview the amendment</button>
         </div>
-        <div class="bangla-line" lang="bn" data-i18n="tagline">পরিবর্তনটি আগে দেখুন। সিদ্ধান্ত থাকুক মানুষের হাতে।</div>
+        <div class="bangla-line" data-i18n>See the change first. Keep the decision in human hands.</div>
       </div>
 
       <aside class="intro-side case-plate" aria-label="Public source preview, tender 1355954" data-i18n-aria>
@@ -118,6 +125,10 @@
     <section class="case-exhibit page-shell" id="inside-review" aria-labelledby="exhibit-title">
       <div class="exhibit-intro"><div><p class="eyebrow"><span aria-hidden="true"></span> <bdi data-i18n>CASE FILES</bdi></p><h2 id="exhibit-title" data-i18n>Inside a tender review.</h2></div><p data-i18n>Inspect the changed clause, the evidence and the dates that need their own check.</p></div>
       <div id="review-collage"></div>
+    </section>
+    <section class="case-exhibit page-shell" id="ai" aria-labelledby="ai-title">
+      <div class="exhibit-intro"><div><p class="eyebrow"><span aria-hidden="true"></span> <bdi data-i18n>HOW IT WILL WORK</bdi></p><h2 id="ai-title" data-i18n>How the AI reads a tender</h2></div><p data-i18n>Follow a cited amount from the amendment to the bidder’s decision.</p></div>
+      <div id="ai-stage"><p data-i18n>Simulated · no AI runs in this mockup</p><a href="#ai-trace" data-i18n>See the AI trace</a></div>
     </section>
     <section class="reading-room page-shell" aria-label="Quotations about evidence and access" data-i18n-aria>
       <span class="quote-open" aria-hidden="true">“</span><div class="quote-copy"><blockquote id="case-quote">Trust, but verify.</blockquote><p><a id="case-quote-source" href="https://www.presidency.ucsb.edu/documents/remarks-signing-the-intermediate-range-nuclear-forces-treaty" target="_blank" rel="noopener noreferrer">Ronald Reagan, quoting a Russian proverb · 1987</a></p></div>

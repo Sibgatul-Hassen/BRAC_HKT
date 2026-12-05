@@ -23,7 +23,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .intro-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:27px 0 17px}
 .button,.intro-guide,.footer-link,.footer-help,.footer-mail,.modal-close,.help-tabs button{min-height:44px}
 .button{border:1px solid var(--ink);border-radius:3px;background:var(--ink);color:white;font-weight:640;padding:11px 17px;transition:background .18s}.button:hover{background:#315349}
-.intro-guide{padding:4px 0;font-size:.94rem;background:none;border:0;text-decoration:underline;text-underline-offset:.23em}.bangla-line{font-family:"Noto Sans Bengali",sans-serif;font-size:.94rem;color:#52685c}
+.intro-guide{padding:4px 0;font-size:.94rem;background:none;border:0;text-decoration:underline;text-underline-offset:.23em}.bangla-line{font-family:var(--sans);font-size:.94rem;color:#52685c}
 .case-plate{color:#f3f6ea;background:#183b37;border:1px solid #33514b;border-radius:5px;overflow:hidden;box-shadow:0 16px 35px -24px #173333}
 .jacket{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 23px;border-bottom:1px solid #45645a;color:#f2f4e7}
 .paper-sheet{margin:22px 31px 15px;background:#fffdf3;color:var(--ink);border-top:4px solid var(--yellow);box-shadow:5px 5px 0 #9da993,9px 9px 0 #506f61;padding:clamp(17px,2.2vw,31px)}

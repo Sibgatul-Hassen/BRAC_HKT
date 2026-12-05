@@ -29,9 +29,10 @@
       { value: "Tk 15,000 short", note: "Fictional guarantee A · reviewed Tk 1,15,000", badge: "short" },
       { value: "Meets reviewed amount", note: "Fictional guarantee B · expiry open", badge: "match" }
     ]},
-    { name: "Bangla guidance", key: "bangla", icon: "speech", faces: [
-      { value: "আরও ১৫,০০০ টাকা প্রয়োজন", note: "Fictional guarantee A", lang: "bn" },
-      { value: "ব্যাংক গ্যারান্টির মেয়াদ আলাদাভাবে যাচাই করুন", note: "Check guarantee expiry", lang: "bn" }
+    // The plain-language next step. English mode leads with English and keeps the Bangla line the product shows bidders.
+    { name: "Next step", key: "bangla", icon: "speech", faces: [
+      { value: "Tk 15,000 more needed", note: "Fictional guarantee A", bn: "আরও ১৫,০০০ টাকা প্রয়োজন" },
+      { value: "Check the guarantee expiry separately", note: "The amount alone is not enough", bn: "ব্যাংক গ্যারান্টির মেয়াদ আলাদাভাবে যাচাই করুন" }
     ]},
     { name: "Validity", key: "dates", icon: "clock", faces: [
       { value: "9 June 2026", note: "Tender validity · 1189652" },
@@ -53,7 +54,8 @@
       ${face.title ? `<span class="tlx-casename">${T(face.title)}</span>` : ""}
       ${face.old ? `<del class="tlx-old">${T(face.old)}</del>` : ""}
       ${face.badge ? `<span class="tlx-seal tlx-seal-${face.badge}">${icon(face.badge)}</span>` : ""}
-      <strong class="tlx-value"${face.lang ? ' lang="bn"' : ""}>${T(face.value)}</strong>
+      <strong class="tlx-value">${T(face.value)}</strong>
+      ${face.bn && T(face.value) !== face.bn ? `<span class="tlx-bn" lang="bn">${face.bn}</span>` : ""}
       <span class="tlx-note">${T(face.note)}</span>
     </div>`;
   }

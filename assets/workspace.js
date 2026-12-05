@@ -92,6 +92,7 @@
         <div class="tw-paper"><div class="tw-doc-label">${T("Tender data sheet")} <span>${T("ITT 30.1")}</span></div><h4>${T("Tender security")}</h4>
         <div class="tw-paper-money">${old ? T("Tk 1,00,000") : `<del>${T("Tk 1,00,000")}</del><mark>${T("Tk 1,15,000")}</mark>`}</div>
         <p>${T(old ? "The previous row records one lakh taka. The published lot amount already lists Tk 1,15,000." : "The correction paragraph states <span class=tw-citation>one lakh fifteen thousand</span>. The revised row still spells out <q>Taka One Lakh only</q>.")}</p>
+        ${!old ? control("trace","Trace this amount","play") : ""}
         <small>${T(old ? "Prior row reconstructed from the corrigendum." : "Reconstruction from amendment 1, lot 1.")}</small></div>
         <a class="tw-text-link" href="${noticeUrl}" target="_blank" rel="noopener noreferrer">${T("Open official notice")} ${icon("external")}<span class="sr-only">${T(" (opens in new tab)")}</span></a></section>`;
     }
@@ -197,6 +198,15 @@
         select(`[data-tw-action="${focusAction}"]`)?.focus({preventScroll:true});
       }
     }
+    function openTrace() {
+      const opener = select('[data-tw-action="trace"]') || select('[data-tw-action="amendment"]');
+      window.TenderTrace.open({opener, review: () => {
+        state.guide = null;
+        state.version = "amendment";
+        if (!state.reviewed) openDialog("review", "trace");
+        else render(state.evidence === "initial" ? "replace" : "report");
+      }});
+    }
     function openDialog(type, trigger) {
       returnAction = trigger;
       state.modal = type;
@@ -236,6 +246,7 @@
       if (!btn || !element.contains(btn)) return;
       const a = btn.dataset.twAction;
       if(/^step-[123]$/.test(a)){openStep(Number(a.slice(-1)));return;}
+      if(a==="trace"){openTrace();return;}
       if(a==="return-review"){openStep(actualStep());return;}
       if (a === "home" || a === "help" || a === "tour") { options[a]?.(); return; }
       if (a === "original" || a === "amendment") { state.guide=null; state.version=a; state.scenario=false; state.message=""; render(a); return; }
@@ -297,7 +308,7 @@
     element.addEventListener("click",click);
     element.addEventListener("submit",submit);
     document.addEventListener("tenderlens:lang",relabel);
-    const api = { destroy };
+    const api = { destroy, openTrace };
     mounts.set(element,api);
     render();
     return api;

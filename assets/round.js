@@ -5,7 +5,7 @@
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const scripts = new Map();
   // Version tag for scripts loaded on demand. Bump it with the tags in index.html so browsers fetch fresh copies.
-  const VERSION = "r3b";
+  const VERSION = "r4h";
   const T = (text) => (window.TL_I18N ? window.TL_I18N.tr(text) : text);
   function loadScript(src) {
     if (!scripts.has(src)) scripts.set(src, new Promise((resolve, reject) => {
@@ -24,17 +24,19 @@
   async function openTour(opener, auto) {
     try {
       await loadScript(`assets/tour.js?v=${VERSION}`);
-      if (caseView.hidden || (auto && !window.TenderTour.shouldAutoOpen())) return;
+      if (caseView.hidden || location.hash === "#ai-trace" || (auto && !window.TenderTour.shouldAutoOpen())) return;
       window.TenderTour.open({opener});
     } catch { /* no tutorial */ }
   }
   async function route() {
-    const inCase = location.hash === "#workbench";
+    const traceEntry = location.hash === "#ai-trace";
+    const inCase = traceEntry || location.hash === "#workbench";
     const wasInCase = !caseView.hidden;
     entry.hidden = inCase;
     caseView.hidden = !inCase;
     document.body.classList.toggle("in-case", inCase);
     if (!inCase) {
+      window.TenderTrace?.close();
       window.TenderTour?.close();
       if (wasInCase) {
         // A header tab chosen inside the workbench lands on its section.
@@ -59,7 +61,10 @@
         help: () => { document.dispatchEvent(new CustomEvent("tenderlens:help")); },
         tour: () => { openTour(document.activeElement, false); }
       });
-      openTour(caseView, true);
+      if (traceEntry && location.hash === "#ai-trace") {
+        window.TenderTour?.close();
+        workbench.openTrace();
+      } else if (location.hash === "#workbench") openTour(caseView, true);
     } catch {
       const message = document.createElement("p");
       message.className="page-shell";
@@ -69,12 +74,29 @@
       message.append(retry); caseView.replaceChildren(message);
     }
   }
-  document.querySelectorAll("a[href='#workbench']").forEach(link => link.addEventListener("click", () => { originalOpener=link; }));
+  document.addEventListener("click", event => {
+    const link = event.target.closest?.("a[href='#workbench'],a[href='#ai-trace']");
+    if (link && entry.contains(link)) originalOpener=link;
+  });
   window.addEventListener("hashchange", route);
   // A direct visit to #workbench gets the browser's own fragment jump after route() ran,
   // which hides the site header. Return to the top once loading finishes.
   window.addEventListener("load", () => { if (location.hash === "#workbench") window.scrollTo(0, 0); }, {once:true});
   route();
+
+  const aiHost = document.getElementById("ai-stage");
+  async function mountAI() {
+    try {
+      await loadScript(`assets/ai.js?v=${VERSION}`);
+      window.TenderAI.mount(aiHost);
+    } catch { /* the static section still links to the workbench trace */ }
+  }
+  if ("IntersectionObserver" in window) {
+    const aiObserver = new IntersectionObserver(entries => {
+      if (entries.some(item => item.isIntersecting)) { aiObserver.disconnect(); mountAI(); }
+    }, {rootMargin:"100px"});
+    aiObserver.observe(aiHost);
+  } else mountAI();
 
   const hero=document.querySelector(".case-plate"), collage=document.getElementById("review-collage");
   async function openExhibit() {

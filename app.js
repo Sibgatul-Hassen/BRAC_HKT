@@ -112,7 +112,7 @@
       else link.removeAttribute("aria-current");
     }
   }
-  const inCase = () => location.hash === "#workbench";
+  const inCase = () => ["#workbench", "#ai-trace"].includes(location.hash);
   const sections = navLinks.map((l) => document.getElementById(l.dataset.nav)).filter((s) => s && s.id !== "workbench");
   const header = document.querySelector(".site-header");
   // The current section is the last one whose top has passed just below the sticky header.

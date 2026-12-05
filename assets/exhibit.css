@@ -138,7 +138,8 @@
 .tlx-seal-match { background:#e1ecda;color:#275b38;border-color:#7f9c78; }
 .tlx-seal-short { background:#f9e4de;color:#89291f;border-color:#c48a7e; }
 .tlx-bangla { grid-area:c;background:#f5e9a8;border-color:#e1d590; }
-.tlx-bangla .tlx-value { font-family:"Noto Sans Bengali",var(--sans);font-size:clamp(1.12rem,1.72vw,1.72rem);font-weight:550;letter-spacing:0;line-height:1.55; }
+.tlx-bangla .tlx-value { font-family:var(--sans);font-size:clamp(1.12rem,1.72vw,1.72rem);font-weight:600;letter-spacing:0;line-height:1.4; }
+.tlx-bangla .tlx-bn { display:block;margin-top:8px;font-family:"Noto Sans Bengali",var(--sans);font-size:.95rem;font-weight:500;line-height:1.5;color:#4e4a1e; }
 .tlx-bangla .tlx-note,.tlx-bangla .tlx-disclosure { color:#4e543c; }
 .tlx-dates { grid-area:d; }.tlx-evidence { grid-area:e; }.tlx-report { grid-area:f; }
 .tlx-controls { grid-area:tools;display:flex;align-items:start;justify-content:space-between;gap:10px;flex-direction:column;padding:10px 0 3px clamp(8px,1.3vw,18px);border-top:1px solid var(--line); }
