@@ -1,0 +1,17 @@
+/* TenderLens BD · 3D highlighter pen pointer (see assets/pen.js). */
+.tl-pen-layer{position:fixed;inset:0;width:auto;height:auto;margin:0;padding:0;border:0;background:transparent;color:inherit;overflow:visible;pointer-events:none;z-index:2147483646}
+.tl-pen-layer::backdrop{background:transparent}
+.tl-pen{position:absolute;left:0;top:0;width:46px;height:46px;opacity:0;transition:opacity .15s;will-change:transform}
+.tl-pen.is-visible{opacity:1}
+.tl-pen-body{width:100%;height:100%;transform-origin:4px 43px;transition:transform .12s ease-out;filter:drop-shadow(3px 7px 4px rgba(10,30,28,.35))}
+.tl-pen-body svg{display:block;width:100%;height:100%}
+/* The system pointer hides only once the pen is actually showing. */
+html.tl-pen-on,html.tl-pen-on *{cursor:none!important}
+html.tl-pen-on :is(input:not([type=checkbox],[type=radio],[type=button],[type=submit],[type=reset]),textarea,[contenteditable]:not([contenteditable=false])){cursor:text!important}
+html.tl-pen-on select{cursor:default!important}
+/* A quick highlighter swipe where you click. */
+.tl-swipe{position:absolute;width:46px;height:12px;border-radius:3px;background:#f3d54b;opacity:.6;transform-origin:left center;transform:rotate(-4deg) scaleX(0);animation:tl-swipe-in .18s ease-out forwards,tl-swipe-out .5s .45s ease-in forwards}
+@keyframes tl-swipe-in{to{transform:rotate(-4deg) scaleX(1)}}
+@keyframes tl-swipe-out{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.tl-pen-body{transition:none}.tl-swipe{display:none}}
+@media print{.tl-pen-layer{display:none!important}}

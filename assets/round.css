@@ -1,0 +1,24 @@
+.landing-view[hidden],#workbench[hidden]{display:none!important}
+a.button{display:inline-flex;align-items:center;text-decoration:none}
+.case-exhibit{border-top:1px solid var(--line);padding-block:40px 52px}
+.exhibit-intro{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:0 0 24px}
+.exhibit-intro h2{font:400 clamp(40px,5vw,65px)/1 var(--serif);letter-spacing:-.035em;margin:9px 0 0}
+.exhibit-intro>p{color:var(--muted);max-width:35ch;margin:0}
+.reading-room{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding-block:36px;border-top:1px solid var(--line)}
+.quote-open{font:400 80px/.75 var(--serif);color:#947320;align-self:start;margin-top:4px}
+.quote-copy{align-self:center;min-height:115px;display:flex;flex-direction:column;justify-content:center;max-width:760px}
+.quote-copy blockquote{font:italic 400 clamp(27px,3.2vw,42px)/1.13 var(--serif);letter-spacing:-.02em;margin:0}
+.quote-copy p{font-size:.88rem;margin:10px 0 0;color:var(--muted)}.quote-copy a{text-decoration-thickness:1px}
+.quote-controls{display:flex;flex-direction:column;align-items:center;gap:1px}
+.quote-dots{display:flex}.quote-dots button{padding:7px;width:28px;height:31px;border:0;background:none}
+.quote-dots button::after{content:"";display:block;width:7px;height:7px;border-radius:100%;background:#788779;margin:auto}
+.quote-dots button[aria-pressed=true]::after{background:var(--ink);outline:1px solid var(--ink);outline-offset:3px}
+.quote-motion{min-height:40px;border:1px solid var(--line);border-radius:2px;background:transparent;font-size:.84rem;padding:6px 10px}
+@media(max-width:670px){.exhibit-intro{display:block}.exhibit-intro>p{margin-top:10px}.case-exhibit{padding-block:27px 31px}.reading-room{grid-template-columns:24px 1fr;gap:10px;align-items:start;padding-block:26px}.quote-open{font-size:54px}.quote-copy{min-height:140px}.quote-controls{grid-column:2;flex-direction:row;justify-content:space-between;gap:14px}}
+/* Workbench sits on the same 1170px column as the header and footer (CL-R2-12). */
+#workbench .tw-root{width:min(1170px,calc(100% - 88px));padding-inline:0}
+@media(max-width:860px){#workbench .tw-root{width:calc(100% - 48px)}}
+@media(max-width:670px){#workbench .tw-root{width:calc(100% - 36px)}}
+/* The section is a programmatic focus target, not a control (CL-R2-13). */
+#workbench:focus,#workbench:focus-visible{outline:none}
+@media print{.site-header,.site-footer,.skip-link,.modal-backdrop,.in-case #landing-view{display:none!important}.in-case{background:white}.in-case main{display:block;flex:auto}}
