@@ -1,4 +1,4 @@
-/* Reviewed sample passages from e-GP notice 1355954. The stage plays a fixed sequence. */
+/* Reviewed sample passages from e-GP notice 1355954. The stage loops a fixed sequence while it is on screen. */
 (() => {
   "use strict";
   const instances = new WeakMap();
@@ -12,6 +12,7 @@
     you:'<circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/>',
     pause:'<path d="M8 5v14m8-14v14"/>',
     play:'<path d="m7 4 12 8-12 8z"/>',
+    end:'<path d="m5 5 9 7-9 7zM18 5v14"/>',
     replay:'<path d="M4 6v5h5M5 10a7.5 7.5 0 1 1 0 5"/>'
   };
   const icon = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[key]+'</svg>';
@@ -43,29 +44,42 @@
     <div class="aiv-conflict">≠ &nbsp;${t("Source conflict · needs human review","উৎসে অমিল · মানুষের পর্যালোচনা প্রয়োজন")}</div></div></div>
     <div class="aiv-story"><span class="aiv-roles">${icon("ai")}${t("AI","এআই")} <span>·</span> ${icon("rules")}${t("Rules","নিয়ম")} <span>·</span> ${icon("you")}${t("You","আপনি")}</span><div class="aiv-stagecopy"><h3></h3><p></p></div>
     <div class="aiv-result"><span>${t("Reviewed amount Tk 1,15,000 − fictional Guarantee A Tk 1,00,000","পর্যালোচিত অঙ্ক ১,১৫,০০০ টাকা − কাল্পনিক গ্যারান্টি ক ১,০০,০০০ টাকা")}</span><strong>${t("Tk 15,000 short","১৫,০০০ টাকা কম")}</strong><span lang="bn">আরও ১৫,০০০ টাকা প্রয়োজন</span></div></div>
-    <div class="aiv-footer"><div class="aiv-actions"><button type="button" data-aiv="pause"></button><button type="button" data-aiv="replay">${icon("replay")}${t("Replay","আবার দেখুন")}</button></div>${heroLink()}</div>
+    <div class="aiv-footer"><div class="aiv-actions"><button type="button" data-aiv="pause"></button><button type="button" data-aiv="replay">${icon("replay")}${t("Replay","আবার দেখুন")}</button><button type="button" data-aiv="finish"></button></div>${heroLink()}</div>
     <ol class="sr-only">${text.map(([heading,body])=>"<li>"+heading+". "+body+"</li>").join("")}</ol></div>`;
   }
   function mount(host) {
     if (!host || instances.has(host)) return instances.get(host);
     const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
-    let stage, title, narration, pause, observer, active = false, elapsed = motion.matches ? duration : 0;
-    let held = motion.matches, visible = false, last = 0, nextTick = 0, phase = -1;
+    let stage, title, narration, pause, finishButton, observer, active = false, elapsed = motion.matches ? duration : 0;
+    // Reduced motion opens on the final scene, held and finished.
+    let held = motion.matches, finished = motion.matches, visible = false, last = 0, nextTick = 0, phase = -1;
     function update() {
       let i = timeline.length-1;
       while (timeline[i] > elapsed && i>0) i--;
       if(i !== phase) {
         phase=i;stage.dataset.phase=String(i);const [heading,body]=scenes()[i];title.textContent=heading;narration.textContent=body;
       }
-      const ended=elapsed>=duration;
-      stage.classList.toggle("aiv-ended",ended);
-      pause.disabled=ended;
-      pause.innerHTML=icon(held?"play":"pause")+"<span>"+(ended ? t("Finished","সম্পন্ন") : held ? t("Play","চালান") : t("Pause","বিরতি"))+"</span>";
+      pause.innerHTML=icon(held?"play":"pause")+"<span>"+(held ? t("Play","চালান") : t("Pause","বিরতি"))+"</span>";
+      // "Finish?" jumps to the completed final scene. Once there it reads "Finished" and does nothing more.
+      // aria-disabled, not disabled, so keyboard focus stays on the button after it is pressed.
+      stage.classList.toggle("aiv-finished",finished);
+      finishButton.setAttribute("aria-disabled",String(finished));
+      finishButton.innerHTML=finished
+        ? icon("pause")+"<span>"+t("Finished","সম্পন্ন")+"</span>"
+        : icon("end")+"<span>"+t("Finish?","শেষ করবেন?")+"</span>";
+    }
+    // Start the CSS motion over from the first frame.
+    function restart() {
+      elapsed=0;phase=-1;finished=false;stage.style.setProperty("--aiv-seek","0ms");
+      stage.classList.remove("aiv-run");stage.getBoundingClientRect();stage.classList.add("aiv-run");
     }
     function sync() {
-      if(active) elapsed=Math.min(duration,elapsed+performance.now()-last);
+      if(active) elapsed+=performance.now()-last;
+      // The sequence loops: a pass that reaches the end begins again at once.
+      // A held stage (reduced motion) keeps showing the final scene until the visitor presses Play.
+      if(elapsed>=duration && !held) restart();
       window.clearTimeout(nextTick);
-      active=visible&&!document.hidden&&!held&&elapsed<duration;
+      active=visible&&!document.hidden&&!held;
       if(active) {
         last=performance.now();
         const next=timeline.find(time=>time>elapsed) ?? duration;
@@ -75,17 +89,25 @@
       update();
     }
     function reset() {
-      active=false;elapsed=motion.matches ? duration : 0;held=motion.matches;phase=-1;
-      stage.classList.remove("aiv-run");stage.getBoundingClientRect();stage.classList.add("aiv-run");sync();
+      active=false;held=motion.matches;restart();
+      if(motion.matches) {elapsed=duration;finished=true;}
+      sync();
+    }
+    // End at once, from any point in the pass. Play or Replay starts the loop again.
+    function finish() {
+      if(finished) return;
+      active=false;held=true;finished=true;elapsed=duration;sync();
     }
     function render() {
-      host.innerHTML=markup();stage=host.querySelector(".aiv");title=stage.querySelector(".aiv-stagecopy h3");narration=stage.querySelector(".aiv-stagecopy p");pause=stage.querySelector('[data-aiv="pause"]');
+      host.innerHTML=markup();stage=host.querySelector(".aiv");title=stage.querySelector(".aiv-stagecopy h3");narration=stage.querySelector(".aiv-stagecopy p");pause=stage.querySelector('[data-aiv="pause"]');finishButton=stage.querySelector('[data-aiv="finish"]');
       stage.classList.add("aiv-run");
       stage.style.setProperty("--aiv-seek",(-Math.round(elapsed))+"ms");phase=-1;sync();
     }
     function onClick(e){
       const button=e.target.closest("button[data-aiv]");if(!button)return;
-      if(button.dataset.aiv==="replay"){stage.style.setProperty("--aiv-seek","0ms");reset();}
+      // Replay always plays from the start, also for a visitor who prefers reduced motion and asks for it.
+      if(button.dataset.aiv==="replay"){active=false;held=false;restart();sync();}
+      else if(button.dataset.aiv==="finish") finish();
       else{held=!held;sync();}
     }
     render();host.addEventListener("click",onClick);

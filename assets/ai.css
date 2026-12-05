@@ -28,19 +28,25 @@
 .aiv-result{align-self:center;padding:10px 13px;border-left:3px solid #a43c32;background:#f8e3dc;color:#6d2d27}.aiv-result strong,.aiv-result span{display:block}.aiv-result span{font-size:.86rem}.aiv-result strong{font-size:1.16rem;margin:2px 0}
 .aiv-footer{border-top:1px solid var(--line)}.aiv-actions{display:flex;flex-wrap:wrap;gap:8px}
 .aiv-actions button{display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:7px 11px;border:1px solid #778b7c;border-radius:3px;background:transparent;color:var(--ink);font:600 .9rem var(--sans)}
-.aiv-actions button:disabled{cursor:default;color:var(--muted);border-style:dashed}.aiv-more{color:var(--ink);font-weight:620;text-underline-offset:.24em}
+.aiv-actions button[aria-disabled="true"]{cursor:default;color:var(--muted);border-style:dashed}.aiv-more{color:var(--ink);font-weight:620;text-underline-offset:.24em}
 .aiv[data-phase="0"] .aiv-checks,.aiv[data-phase="1"] .aiv-checks,.aiv[data-phase="0"] .aiv-conflict,.aiv[data-phase="1"] .aiv-conflict,.aiv[data-phase="2"] .aiv-conflict,.aiv:not([data-phase="4"]) .aiv-result{visibility:hidden}
-.aiv-run .aiv-paper{animation:aiv-arrive .5s ease-out var(--aiv-seek) both}
+/* Loop seam: in the last .4s the paper settles into the pose aiv-arrive starts from and the results fade,
+   so the next pass begins without a jump. */
+.aiv-run .aiv-paper{animation:aiv-arrive .5s ease-out var(--aiv-seek) both,aiv-leave .4s ease-in calc(7.9s + var(--aiv-seek)) forwards}
 .aiv-run .aiv-scan{animation:aiv-read 1.25s ease-in-out calc(.15s + var(--aiv-seek)) both}
-.aiv-run .aiv-src mark::before{animation:aiv-highlight .48s ease-out calc(1.45s + var(--aiv-n,0)*.16s + var(--aiv-seek)) both}
-.aiv-run .aiv-value{animation:aiv-field .55s ease-out calc(1.65s + var(--aiv-n,0)*.19s + var(--aiv-seek)) both}
+.aiv-run .aiv-src mark::before{animation:aiv-highlight .48s ease-out calc(1.45s + var(--aiv-n,0)*.16s + var(--aiv-seek)) both,aiv-out .4s ease-in calc(7.9s + var(--aiv-seek)) forwards}
+.aiv-run .aiv-value{animation:aiv-field .55s ease-out calc(1.65s + var(--aiv-n,0)*.19s + var(--aiv-seek)) both,aiv-out .4s ease-in calc(7.9s + var(--aiv-seek)) forwards}
 .aiv-run .aiv-bridge i::after{animation:aiv-travel .72s ease-out calc(1.45s + var(--aiv-n,0)*.19s + var(--aiv-seek)) both}
-.aiv-run .aiv-checks,.aiv-run .aiv-conflict,.aiv-run .aiv-result{animation:aiv-field .36s ease-out both}.aiv-run .aiv-checks{animation-delay:calc(3.2s + var(--aiv-seek))}.aiv-run .aiv-conflict{animation-delay:calc(4.9s + var(--aiv-seek))}.aiv-run .aiv-result{animation-delay:calc(6.6s + var(--aiv-seek))}
+.aiv-run .aiv-checks,.aiv-run .aiv-conflict,.aiv-run .aiv-result{animation:aiv-field .36s ease-out both,aiv-out .4s ease-in forwards}.aiv-run .aiv-checks{animation-delay:calc(3.2s + var(--aiv-seek)),calc(7.9s + var(--aiv-seek))}.aiv-run .aiv-conflict{animation-delay:calc(4.9s + var(--aiv-seek)),calc(7.9s + var(--aiv-seek))}.aiv-run .aiv-result{animation-delay:calc(6.6s + var(--aiv-seek)),calc(7.9s + var(--aiv-seek))}
 .aiv.aiv-paused *,.aiv.aiv-paused *::before,.aiv.aiv-paused *::after{animation-play-state:paused}
+/* Finished: the final scene, complete and still. With no animation every element shows its end state (as with reduced motion). */
+.aiv.aiv-finished *,.aiv.aiv-finished *::before,.aiv.aiv-finished *::after{animation:none!important}
 @keyframes aiv-arrive{from{transform:translateY(10px);opacity:.62}to{transform:none;opacity:1}}
+@keyframes aiv-leave{to{transform:translateY(10px);opacity:.62}}
+@keyframes aiv-out{to{opacity:0}}
 @keyframes aiv-highlight{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
 @keyframes aiv-field{from{transform:translateX(-7px);opacity:0}to{transform:none;opacity:1}}
 @keyframes aiv-travel{0%{transform:translateX(0);opacity:0}20%{opacity:1}92%{opacity:1}100%{transform:translateX(clamp(32px,5.8vw,80px));opacity:0}}
 @keyframes aiv-read{0%{transform:translateY(0);opacity:0}10%{opacity:.7}90%{opacity:.7}100%{transform:translateY(170px);opacity:0}}
-@media(max-width:46rem){.aiv-desk,.aiv-story{grid-template-columns:1fr}.aiv-bridge{display:none}.aiv-desk{gap:15px;padding:15px}.aiv-roles{grid-column:1}.aiv-story{min-height:15rem}.aiv-top,.aiv-footer{gap:8px}.aiv-top{align-items:start}.aiv-footer .aiv-more{font-size:.9rem}}
+@media(max-width:46rem){.aiv-desk,.aiv-story{grid-template-columns:1fr}.aiv-bridge{display:none}.aiv-desk{gap:15px;padding:15px}.aiv-roles{grid-column:1}.aiv-story{min-height:15rem}.aiv-top,.aiv-footer{gap:8px}.aiv-top{align-items:start}.aiv-footer .aiv-more{font-size:.9rem}.aiv-actions{gap:6px}.aiv-actions button{gap:4px;padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){.aiv *,.aiv *::before,.aiv *::after{animation:none!important;transition:none!important}.aiv-scan,.aiv-bridge i::after{display:none}}

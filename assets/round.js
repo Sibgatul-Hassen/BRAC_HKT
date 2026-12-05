@@ -5,7 +5,7 @@
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const scripts = new Map();
   // Version tag for scripts loaded on demand. Bump it with the tags in index.html so browsers fetch fresh copies.
-  const VERSION = "r4h";
+  const VERSION = "r4j";
   const T = (text) => (window.TL_I18N ? window.TL_I18N.tr(text) : text);
   function loadScript(src) {
     if (!scripts.has(src)) scripts.set(src, new Promise((resolve, reject) => {
