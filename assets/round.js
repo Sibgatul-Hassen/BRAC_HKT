@@ -4,6 +4,9 @@
   const caseView = document.getElementById("workbench");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const scripts = new Map();
+  // Version tag for scripts loaded on demand. Bump it with the tags in index.html so browsers fetch fresh copies.
+  const VERSION = "r3b";
+  const T = (text) => (window.TL_I18N ? window.TL_I18N.tr(text) : text);
   function loadScript(src) {
     if (!scripts.has(src)) scripts.set(src, new Promise((resolve, reject) => {
       const script = document.createElement("script");
@@ -20,7 +23,7 @@
   // It is optional: if it fails to load, the workspace still works.
   async function openTour(opener, auto) {
     try {
-      await loadScript("assets/tour.js");
+      await loadScript(`assets/tour.js?v=${VERSION}`);
       if (caseView.hidden || (auto && !window.TenderTour.shouldAutoOpen())) return;
       window.TenderTour.open({opener});
     } catch { /* no tutorial */ }
@@ -49,7 +52,7 @@
     window.scrollTo({top:0,behavior:"instant"});
     caseView.focus({preventScroll:true});
     try {
-      await loadScript("assets/workspace.js");
+      await loadScript(`assets/workspace.js?v=${VERSION}`);
       if (caseView.hidden) return;
       if (!workbench) workbench = window.TenderWorkspace.mount(caseView, {
         home: () => { location.hash = "intro"; },
@@ -60,9 +63,9 @@
     } catch {
       const message = document.createElement("p");
       message.className="page-shell";
-      message.textContent="The workbench could not open. ";
+      message.textContent=T("The workbench could not open. ");
       const retry=document.createElement("button");
-      retry.type="button"; retry.textContent="Try again"; retry.addEventListener("click",route);
+      retry.type="button"; retry.textContent=T("Try again"); retry.addEventListener("click",route);
       message.append(retry); caseView.replaceChildren(message);
     }
   }
@@ -75,8 +78,8 @@
 
   const hero=document.querySelector(".case-plate"), collage=document.getElementById("review-collage");
   async function openExhibit() {
-    try { await loadScript("assets/exhibit.js"); window.TenderExhibit.mount(hero,collage); }
-    catch { collage.textContent="See the static source preview above or open the case to inspect its evidence."; }
+    try { await loadScript(`assets/exhibit.js?v=${VERSION}`); window.TenderExhibit.mount(hero,collage); }
+    catch { collage.textContent=T("See the static source preview above or open the case to inspect its evidence."); }
   }
   if ("IntersectionObserver" in window) {
     const watch=new IntersectionObserver(entries => {
@@ -93,15 +96,15 @@
   const region=document.querySelector(".reading-room"),copy=region.querySelector(".quote-copy");
   const dots=[...region.querySelectorAll("[data-quote]")],toggle=document.getElementById("quote-motion");
   let index=0,timer=0,paused=reduce.matches,onScreen=true,hovered=false;
-  function change(next) {
-    index=next;const [body,author,url]=quotes[index];document.getElementById("case-quote").textContent=body;
-    const src=document.getElementById("case-quote-source");src.href=url;src.textContent=author;
+  function change(next, animate=true) {
+    index=next;const [body,author,url]=quotes[index];document.getElementById("case-quote").textContent=T(body);
+    const src=document.getElementById("case-quote-source");src.href=url;src.textContent=T(author);
     dots.forEach((dot,i)=>dot.setAttribute("aria-pressed",String(i===index)));
-    if (!reduce.matches && copy.animate) copy.animate([{opacity:.3,transform:"translateY(3px)"},{opacity:1,transform:"translateY(0)"}],{duration:370,easing:"ease-out"});
+    if (animate && !reduce.matches && copy.animate) copy.animate([{opacity:.3,transform:"translateY(3px)"},{opacity:1,transform:"translateY(0)"}],{duration:370,easing:"ease-out"});
   }
   function reschedule() {
     clearTimeout(timer);
-    toggle.textContent=paused?"Play quotes":"Pause quotes";
+    toggle.textContent=T(paused?"Play quotes":"Pause quotes");
     if(!paused && !document.hidden && onScreen && !hovered && !region.contains(document.activeElement) && !entry.hidden) {
       timer=setTimeout(()=>{change((index+1)%quotes.length);reschedule();},4500);
     }
@@ -116,5 +119,8 @@
   window.addEventListener("hashchange",reschedule);
   reduce.addEventListener("change",()=>{paused=reduce.matches;reschedule();});
   if("IntersectionObserver" in window) new IntersectionObserver(([r])=>{onScreen=r.isIntersecting;reschedule();}).observe(region);
+  // Language switch: show the current quote and labels in the new language.
+  document.addEventListener("tenderlens:lang",()=>{change(index,false);reschedule();});
+  change(0,false);
   reschedule();
 })();

@@ -1,0 +1,328 @@
+/* TenderLens BD · English / Bangla text.
+   Static HTML: elements with data-i18n (simple text, looked up by their English text) or data-i18n="key" (markup).
+   Scripts: window.TL_I18N.tr("English text"). A "tenderlens:lang" event fires after every switch. */
+(() => {
+  "use strict";
+  const STORAGE_KEY = "tenderlens-lang";
+
+  // English text → Bangla. Keys must match the English exactly.
+  const STR = {
+    // Page and header
+    "TenderLens BD — Start with what changed": "টেন্ডারলেন্স বিডি — যা বদলেছে, সেখান থেকে শুরু",
+    "Skip to content": "মূল অংশে যান",
+    "TenderLens home": "টেন্ডারলেন্স হোম",
+    "Main": "প্রধান",
+    "Overview": "সারসংক্ষেপ",
+    "The idea": "ধারণা",
+    "Case files": "কেস ফাইল",
+    "Demo case": "ডেমো কেস",
+    "Demo · mock output": "ডেমো · নমুনা ফলাফল",
+    "Language": "ভাষা",
+    "Dark theme": "ডার্ক থিম",
+    // Hero
+    "TENDER AMENDMENT REVIEW": "দরপত্র সংশোধনী পর্যালোচনা",
+    "Read the amended clause beside the evidence it affects. TenderLens helps small suppliers in Bangladesh see which document to revisit before they bid.": "সংশোধিত ধারাটি পড়ুন, পাশেই দেখুন কোন প্রমাণপত্রে এর প্রভাব পড়ে। টেন্ডারলেন্স বাংলাদেশের ছোট সরবরাহকারীদের দরপত্র জমার আগে বুঝতে সাহায্য করে কোন কাগজটি আবার দেখতে হবে।",
+    "Try the case": "কেসটি চালিয়ে দেখুন",
+    "Preview the amendment": "সংশোধনীটি দেখুন",
+    "Public source preview, tender 1355954": "সরকারি উৎসের পূর্বরূপ, দরপত্র ১৩৫৫৯৫৪",
+    "Department of Social Services": "সমাজসেবা অধিদফতর",
+    "Lot 1": "লট ১",
+    "Tender security": "দরপত্র জামানত",
+    "ITT 30.1 · Revised numeric amount": "আইটিটি ৩০.১ · সংশোধিত অঙ্কের পরিমাণ",
+    "Tk 1,00,000": "১,০০,০০০ টাকা",
+    "Tk 1,15,000": "১,১৫,০০০ টাকা",
+    "Tk 15,000 short": "১৫,০০০ টাকা কম",
+    "Tk 1 short": "১ টাকা কম",
+    "Wording to review": "যাচাই করার মতো শব্দ",
+    "The revised row still says “Taka One Lakh only”.": "সংশোধিত সারিতে এখনও লেখা আছে “Taka One Lakh only”।",
+    "Public notice reconstruction": "সরকারি বিজ্ঞপ্তির পুনর্গঠন",
+    "Pause hero animation": "অ্যানিমেশন থামান",
+    "Play hero animation": "অ্যানিমেশন চালান",
+    // The idea and case files
+    "THE IDEA": "ধারণা",
+    "Which document needs a second look?": "কোন কাগজটি আবার দেখা দরকার?",
+    "When the issuer changes the security amount, a bidder may need a new bank guarantee. Start with the issuer’s exact wording, then check the relevant amount and expiry separately.": "ক্রয়কারী প্রতিষ্ঠান জামানতের পরিমাণ বদলালে দরদাতার নতুন ব্যাংক গ্যারান্টি লাগতে পারে। আগে প্রতিষ্ঠানের হুবহু ভাষা দেখুন, তারপর পরিমাণ ও মেয়াদ আলাদাভাবে যাচাই করুন।",
+    "CASE FILES": "কেস ফাইল",
+    "Inside a tender review.": "একটি দরপত্র পর্যালোচনার ভেতরে।",
+    "Inspect the changed clause, the evidence and the dates that need their own check.": "পরিবর্তিত ধারা, প্রমাণপত্র আর যে তারিখগুলো আলাদা যাচাই দরকার, সেগুলো দেখুন।",
+    // Collage tiles
+    "Amendment": "সংশোধনী",
+    "Review state": "পর্যালোচনার অবস্থা",
+    "Bangla guidance": "বাংলা নির্দেশনা",
+    "Validity": "মেয়াদ",
+    "My evidence": "আমার প্রমাণপত্র",
+    "Handoff report": "হস্তান্তর প্রতিবেদন",
+    "Tender 1355954 · Lot 1": "দরপত্র ১৩৫৫৯৫৪ · লট ১",
+    "ITT 30.1 · revised figures": "আইটিটি ৩০.১ · সংশোধিত অঙ্ক",
+    "Tender 1189652 · February 2026": "দরপত্র ১১৮৯৬৫২ · ফেব্রুয়ারি ২০২৬",
+    "Security submission": "জামানত জমা",
+    "2 Feb · 15:30": "২ ফেব্রু · ১৫:৩০",
+    "9 Feb · 15:30": "৯ ফেব্রু · ১৫:৩০",
+    "Security-submission cutoff": "জামানত জমার শেষ সময়",
+    "Tender closing": "দরপত্র বন্ধ",
+    "2 Feb · 16:30": "২ ফেব্রু · ১৬:৩০",
+    "9 Feb · 16:30": "৯ ফেব্রু · ১৬:৩০",
+    "Bid closing time": "দরপত্র জমার শেষ সময়",
+    "Source conflict": "উৎসে অসংগতি",
+    "Needs review": "পর্যালোচনা প্রয়োজন",
+    "Fictional guarantee A · reviewed Tk 1,15,000": "কাল্পনিক গ্যারান্টি ক · পর্যালোচিত ১,১৫,০০০ টাকা",
+    "Meets reviewed amount": "পর্যালোচিত পরিমাণ পূরণ করে",
+    "Fictional guarantee B · expiry open": "কাল্পনিক গ্যারান্টি খ · মেয়াদ যাচাই বাকি",
+    "Fictional guarantee A": "কাল্পনিক গ্যারান্টি ক",
+    "Check guarantee expiry": "গ্যারান্টির মেয়াদ যাচাই",
+    "9 June 2026": "৯ জুন ২০২৬",
+    "Tender validity · 1189652": "দরপত্রের মেয়াদ · ১১৮৯৬৫২",
+    "7 July 2026": "৭ জুলাই ২০২৬",
+    "Security validity · 1189652": "জামানতের মেয়াদ · ১১৮৯৬৫২",
+    "Guarantee A · fictional": "গ্যারান্টি ক · কাল্পনিক",
+    "Guarantee B · fictional": "গ্যারান্টি খ · কাল্পনিক",
+    "Review basis": "পর্যালোচনার ভিত্তি",
+    "Keeps the source discrepancy and reviewer’s reason.": "উৎসের অসংগতি ও পর্যালোচকের যুক্তি সংরক্ষণ করে।",
+    "Source of record": "মূল তথ্যসূত্র",
+    "The official notice stays linked.": "সরকারি বিজ্ঞপ্তির লিংক থাকে।",
+    "Public notices": "সরকারি বিজ্ঞপ্তি",
+    "Tender 1355954": "দরপত্র ১৩৫৫৯৫৪",
+    "Tender 1189652": "দরপত্র ১১৮৯৬৫২",
+    " (opens in new tab)": " (নতুন ট্যাবে খোলে)",
+    "Pause collage": "কোলাজ থামান",
+    "Play collage": "কোলাজ চালান",
+    "See the static source preview above or open the case to inspect its evidence.": "ওপরের উৎসের পূর্বরূপ দেখুন, অথবা প্রমাণপত্র দেখতে কেসটি খুলুন।",
+    // Quotes
+    "Quotations about evidence and access": "প্রমাণ ও সুযোগ নিয়ে উক্তি",
+    "Quotation controls": "উক্তির নিয়ন্ত্রণ",
+    "Quote 1 of 3": "উক্তি ১/৩",
+    "Quote 2 of 3": "উক্তি ২/৩",
+    "Quote 3 of 3": "উক্তি ৩/৩",
+    "Pause quotes": "উক্তি থামান",
+    "Play quotes": "উক্তি চালান",
+    "Trust, but verify.": "বিশ্বাস করুন, তবে যাচাই করুন।",
+    "Ronald Reagan, quoting a Russian proverb · 1987": "রোনাল্ড রিগ্যান, একটি রুশ প্রবাদ উদ্ধৃত করে · ১৯৮৭",
+    "Sunlight is said to be the best of disinfectants; electric light the most efficient policeman.": "বলা হয়, সূর্যালোকই সেরা জীবাণুনাশক; আর বৈদ্যুতিক আলো সবচেয়ে দক্ষ পাহারাদার।",
+    "Louis D. Brandeis · What Publicity Can Do": "লুই ডি. ব্র্যান্ডাইস · হোয়াট পাবলিসিটি ক্যান ডু",
+    "…encourage the formalization and growth of micro-, small- and medium-sized enterprises…": "…অণু, ক্ষুদ্র ও মাঝারি উদ্যোগের আনুষ্ঠানিকীকরণ ও বিকাশে উৎসাহ দেওয়া…",
+    "United Nations · SDG Target 8.3": "জাতিসংঘ · টেকসই উন্নয়ন লক্ষ্যমাত্রা ৮.৩",
+    // Workbench shell
+    "Opening the sample case…": "নমুনা কেস খোলা হচ্ছে…",
+    "The workbench could not open. ": "ওয়ার্কস্পেস খোলা যায়নি। ",
+    "Try again": "আবার চেষ্টা করুন",
+    // Footer and dialogs
+    "Get in touch": "যোগাযোগ",
+    "Get in touch by email": "ইমেইলে যোগাযোগ করুন",
+    "About": "পরিচিতি",
+    "Help": "সহায়তা",
+    "Help and user manual": "সহায়তা ও ব্যবহারবিধি",
+    "Close About dialog": "পরিচিতি বন্ধ করুন",
+    "ABOUT TENDERLENS": "টেন্ডারলেন্স পরিচিতি",
+    "A clearer route into public bidding.": "সরকারি দরপত্রে অংশ নেওয়ার আরও সহজ পথ।",
+    "A small supplier should be able to open an amendment, find the document it affects and decide what to fix before the deadline. TenderLens keeps the source beside that decision.": "একজন ছোট সরবরাহকারী যেন সংশোধনী খুলেই দেখতে পান কোন কাগজে এর প্রভাব পড়ে, আর সময়সীমার আগেই ঠিক করতে পারেন কী সংশোধন করতে হবে। টেন্ডারলেন্স সেই সিদ্ধান্তের পাশে মূল উৎসটি রাখে।",
+    "The official e-GP notice remains the source of record. The preview uses public material, and every bidder scenario is fictional.": "ই-জিপির সরকারি বিজ্ঞপ্তিই মূল তথ্যসূত্র। পূর্বরূপে সরকারি তথ্য ব্যবহার করা হয়েছে, আর প্রতিটি দরদাতার উদাহরণ কাল্পনিক।",
+    "Close Help dialog": "সহায়তা বন্ধ করুন",
+    "A SHORT FIELD GUIDE": "সংক্ষিপ্ত নির্দেশিকা",
+    "How to use TenderLens": "টেন্ডারলেন্স যেভাবে ব্যবহার করবেন",
+    "Choose your role for a short walkthrough of the case.": "আপনার ভূমিকা বেছে নিন, কেসটির সংক্ষিপ্ত ধাপগুলো দেখুন।",
+    "Choose a user type": "ব্যবহারকারীর ধরন বেছে নিন",
+    "Bidder": "দরদাতা",
+    "First-time bidder": "নতুন দরদাতা",
+    "Consultant": "পরামর্শক",
+    "Bid lead": "দরপত্র প্রধান",
+    "Judge / visitor": "বিচারক / দর্শক",
+    "01 · Find the change": "০১ · পরিবর্তন খুঁজুন",
+    "02 · Review the source": "০২ · উৎস যাচাই করুন",
+    "03 · Decide the next step": "০৩ · পরের পদক্ষেপ ঠিক করুন",
+    "The case preview opens from the introduction. Use the arrow keys to switch roles, or Escape to return to the page.": "পরিচিতি অংশ থেকে কেসের পূর্বরূপ খোলে। ভূমিকা বদলাতে তীর-চিহ্নের কী, আর পাতায় ফিরতে Escape চাপুন।",
+    "Close case preview": "পূর্বরূপ বন্ধ করুন",
+    "LOT 1 · ITT 30.1": "লট ১ · আইটিটি ৩০.১",
+    "Two readings in one amendment.": "একই সংশোধনীতে দুই রকম পাঠ।",
+    "The correction paragraph and lot table support Tk 1,15,000. The revised row still spells out one lakh. A bidder can inspect both passages before choosing a working amount.": "সংশোধনী অনুচ্ছেদ ও লট সারণি ১,১৫,০০০ টাকা সমর্থন করে। সংশোধিত সারিতে এখনও কথায় এক লক্ষ লেখা। কার্যকর পরিমাণ বেছে নেওয়ার আগে দরদাতা দুটি অংশই দেখে নিতে পারেন।",
+    "Open the official notice and amendment (new tab)": "সরকারি বিজ্ঞপ্তি ও সংশোধনী খুলুন (নতুন ট্যাবে)",
+    // Help pop-up roles
+    "For an SME owner or bidder": "এসএমই মালিক বা দরদাতার জন্য",
+    "Start with the case preview. Open the official notice and compare the amended row with the correction paragraph. Mark which company document would need a second look.": "কেসের পূর্বরূপ দিয়ে শুরু করুন। সরকারি বিজ্ঞপ্তি খুলে সংশোধিত সারি আর সংশোধনী অনুচ্ছেদ মিলিয়ে দেখুন। প্রতিষ্ঠানের কোন কাগজটি আবার দেখা দরকার, তা চিহ্নিত করুন।",
+    "For a first-time bidder": "নতুন দরদাতার জন্য",
+    "A corrigendum is an official change to a tender. Read the changed line, identify which amount or date it names, then ask your bid lead about any mismatch before arranging a replacement.": "সংশোধনী (কোরিজেন্ডাম) হলো দরপত্রের আনুষ্ঠানিক পরিবর্তন। পরিবর্তিত লাইনটি পড়ুন, কোন পরিমাণ বা তারিখ বদলেছে তা বুঝুন, তারপর নতুন কাগজ জোগাড়ের আগে কোনো অমিল থাকলে দরপত্র প্রধানকে জিজ্ঞেস করুন।",
+    "For a tender consultant": "দরপত্র পরামর্শকের জন্য",
+    "Keep each client’s guarantee separate. Record the tender ID, lot, amendment and open questions for the client’s dated checklist. This preview takes you to the public source.": "প্রত্যেক ক্লায়েন্টের গ্যারান্টি আলাদা রাখুন। ক্লায়েন্টের তারিখযুক্ত চেকলিস্টের জন্য দরপত্র আইডি, লট, সংশোধনী ও বাকি প্রশ্নগুলো লিখে রাখুন। এই পূর্বরূপ আপনাকে সরকারি উৎসে নিয়ে যায়।",
+    "For a reviewer or bid lead": "পর্যালোচক বা দরপত্র প্রধানের জন্য",
+    "Inspect the figures, the words and the lot table. Record a working amount and the passage that supports it. Recheck the replacement’s amount and expiry independently.": "অঙ্ক, কথায় লেখা পরিমাণ আর লট সারণি দেখুন। কার্যকর পরিমাণ ও তার সমর্থনকারী অংশটি লিখে রাখুন। নতুন গ্যারান্টির পরিমাণ ও মেয়াদ আলাদাভাবে আবার যাচাই করুন।",
+    "For a judge or visitor": "বিচারক বা দর্শকের জন্য",
+    "Open “Demo case”. A short tutorial shows the steps. Compare both readings, review the working amount, and switch to a fictional replacement. In the scenario, enter 1,14,999, inspect the one-taka shortfall, then reset.": "“ডেমো কেস” খুলুন। একটি ছোট টিউটোরিয়াল ধাপগুলো দেখায়। দুই রকম পাঠ মিলিয়ে দেখুন, কার্যকর পরিমাণ পর্যালোচনা করুন, তারপর কাল্পনিক নতুন গ্যারান্টিতে যান। উদাহরণে ১,১৪,৯৯৯ লিখে এক টাকার ঘাটতি দেখুন, তারপর রিসেট করুন।",
+    // Workspace
+    "Guarantee A": "গ্যারান্টি ক",
+    "Guarantee B": "গ্যারান্টি খ",
+    "Ask the bank for a replacement covering the reviewed amount.": "পর্যালোচিত পরিমাণের জন্য ব্যাংকের কাছে নতুন গ্যারান্টি চান।",
+    "Amount matches. Verify the guarantee expiry separately.": "পরিমাণ মিলেছে। গ্যারান্টির মেয়াদ আলাদাভাবে যাচাই করুন।",
+    "Conflict found": "অসংগতি পাওয়া গেছে",
+    "Working value reviewed": "কার্যকর পরিমাণ পর্যালোচিত",
+    "Evidence replaced": "প্রমাণপত্র বদলানো হয়েছে",
+    "Source conflict · Needs review": "উৎসে অসংগতি · পর্যালোচনা প্রয়োজন",
+    "Tk 15,000 short against reviewed amount": "পর্যালোচিত পরিমাণের চেয়ে ১৫,০০০ টাকা কম",
+    "Current review. ": "বর্তমান পর্যালোচনা। ",
+    "Guided example. ": "নির্দেশিত উদাহরণ। ",
+    "Review steps": "পর্যালোচনার ধাপ",
+    "Needs source review": "উৎস পর্যালোচনা প্রয়োজন",
+    "Tender source": "দরপত্রের উৎস",
+    "Tender data sheet": "দরপত্র ডেটা শিট",
+    "ITT 30.1": "আইটিটি ৩০.১",
+    "The previous row records one lakh taka. The published lot amount already lists Tk 1,15,000.": "আগের সারিতে এক লক্ষ টাকা লেখা। প্রকাশিত লট পরিমাণে আগে থেকেই ১,১৫,০০০ টাকা উল্লেখ আছে।",
+    "The correction paragraph states <span class=tw-citation>one lakh fifteen thousand</span>. The revised row still spells out <q>Taka One Lakh only</q>.": "সংশোধনী অনুচ্ছেদে লেখা <span class=tw-citation>এক লক্ষ পনেরো হাজার</span>। সংশোধিত সারিতে এখনও কথায় লেখা <q>Taka One Lakh only</q>।",
+    "Prior row reconstructed from the corrigendum.": "সংশোধনী থেকে আগের সারি পুনর্গঠিত।",
+    "Reconstruction from amendment 1, lot 1.": "সংশোধনী ১, লট ১ থেকে পুনর্গঠিত।",
+    "Open official notice": "সরকারি বিজ্ঞপ্তি খুলুন",
+    "Action": "পদক্ষেপ",
+    "Requirement": "শর্ত",
+    "Bid security amount": "দরপত্র জামানতের পরিমাণ",
+    "The prior row and the lot table differ. Switch to Amendment 1 to review the correction.": "আগের সারি আর লট সারণি মেলে না। সংশোধনীটি দেখতে সংশোধনী ১-এ যান।",
+    "The revised digits and the wording in the same row disagree. Review the amount to use for this check.": "একই সারিতে সংশোধিত অঙ্ক আর কথায় লেখা পরিমাণ মেলে না। এই যাচাইয়ে কোন পরিমাণ ধরা হবে তা পর্যালোচনা করুন।",
+    "Scope": "পরিধি",
+    "Lot 1 · Amount only": "লট ১ · শুধু পরিমাণ",
+    "Working value": "কার্যকর পরিমাণ",
+    "Awaiting review": "পর্যালোচনার অপেক্ষায়",
+    "View amendment": "সংশোধনী দেখুন",
+    "Reviewed by bid lead using the correction paragraph and lot table.": "সংশোধনী অনুচ্ছেদ ও লট সারণি দেখে দরপত্র প্রধান পর্যালোচনা করেছেন।",
+    "Request replacement": "নতুন গ্যারান্টি চান",
+    "Review working value": "কার্যকর পরিমাণ পর্যালোচনা করুন",
+    "Historical source": "পুরোনো উৎস",
+    "Waiting for review": "পর্যালোচনার অপেক্ষায়",
+    "Fictional bank document": "কাল্পনিক ব্যাংক নথি",
+    "The active evidence belongs to the Amendment 1 review.": "সক্রিয় প্রমাণপত্রটি সংশোধনী ১-এর পর্যালোচনার অংশ।",
+    "Choose the source basis before comparing the guarantee.": "গ্যারান্টি মেলানোর আগে উৎসের ভিত্তি বেছে নিন।",
+    "Replacement recorded": "নতুন গ্যারান্টি নথিভুক্ত",
+    "Enter a whole taka amount of up to 12 digits. Use commas only as digit groups.": "১২ অঙ্ক পর্যন্ত পূর্ণ টাকার পরিমাণ লিখুন। কমা শুধু অঙ্ক ভাগ করতে ব্যবহার করুন।",
+    "Above reviewed amount · check for an excess rule": "পর্যালোচিত পরিমাণের বেশি · অতিরিক্তের নিয়ম যাচাই করুন",
+    "Scenario copy · Demo · mock output": "উদাহরণের কপি · ডেমো · নমুনা ফলাফল",
+    "Try an amount": "একটি পরিমাণ লিখে দেখুন",
+    "The official notice and saved review stay unchanged. The scenario working value is <strong>Tk 1,15,000</strong>.": "সরকারি বিজ্ঞপ্তি ও সংরক্ষিত পর্যালোচনা অপরিবর্তিত থাকে। এই উদাহরণে কার্যকর পরিমাণ <strong>১,১৫,০০০ টাকা</strong>।",
+    "Fictional guarantee amount in taka": "কাল্পনিক গ্যারান্টির পরিমাণ (টাকায়)",
+    "Reset": "রিসেট",
+    "Try 1,14,999 or ১,১৪,৯৯৯. Bangla and English digits are supported.": "১,১৪,৯৯৯ বা 1,14,999 লিখে দেখুন। বাংলা ও ইংরেজি দুই অঙ্কই চলে।",
+    "Sample report": "নমুনা প্রতিবেদন",
+    "Guided example report": "নির্দেশিত উদাহরণের প্রতিবেদন",
+    "Bid readiness review": "দরপত্র প্রস্তুতি পর্যালোচনা",
+    "Department of Social Services · Tender 1355954 · Lot 1 · Amendment 1": "সমাজসেবা অধিদফতর · দরপত্র ১৩৫৫৯৫৪ · লট ১ · সংশোধনী ১",
+    "Security amount": "জামানতের পরিমাণ",
+    "Source discrepancy": "উৎসের অসংগতি",
+    "Open · revised figures and words differ": "খোলা · সংশোধিত অঙ্ক ও কথায় লেখা ভিন্ন",
+    "Guarantee expiry": "গ্যারান্টির মেয়াদ",
+    "Unknown · expiry evidence required": "অজানা · মেয়াদের প্রমাণ দরকার",
+    "Bidder evidence": "দরদাতার প্রমাণপত্র",
+    "fictional": "কাল্পনিক",
+    "Working amount Tk 1,15,000, supported by the correction paragraph and lot table.": "কার্যকর পরিমাণ ১,১৫,০০০ টাকা, সংশোধনী অনুচ্ছেদ ও লট সারণি দ্বারা সমর্থিত।",
+    "Awaiting reviewer selection.": "পর্যালোচকের সিদ্ধান্তের অপেক্ষায়।",
+    "Action history": "কাজের ইতিহাস",
+    "Guided example snapshot · saved review unchanged": "নির্দেশিত উদাহরণের স্ন্যাপশট · সংরক্ষিত পর্যালোচনা অপরিবর্তিত",
+    "Replaced Guarantee A with Guarantee B": "গ্যারান্টি ক বদলে গ্যারান্টি খ দেওয়া হয়েছে",
+    "Selected Tk 1,15,000 from correction and lot table": "সংশোধনী ও লট সারণি থেকে ১,১৫,০০০ টাকা বেছে নেওয়া হয়েছে",
+    "Kept source unresolved": "উৎসের অসংগতি অমীমাংসিত রাখা হয়েছে",
+    "Sample opened": "নমুনা খোলা হয়েছে",
+    "ITT 30.1. This report covers the recorded amount check. An expiry check and other tender obligations remain open.": "আইটিটি ৩০.১। এই প্রতিবেদন শুধু নথিভুক্ত পরিমাণ যাচাই নিয়ে। মেয়াদ যাচাই ও দরপত্রের অন্যান্য শর্ত এখনও বাকি।",
+    "Official tender and amendment": "সরকারি দরপত্র ও সংশোধনী",
+    "Demo · mock output. All bidder evidence and review actions are illustrative.": "ডেমো · নমুনা ফলাফল। দরদাতার সব প্রমাণপত্র ও পর্যালোচনার কাজ উদাহরণমাত্র।",
+    "Report preview": "প্রতিবেদনের পূর্বরূপ",
+    "Reset sample review?": "নমুনা পর্যালোচনা রিসেট করবেন?",
+    "Choose how to handle the disagreement in ITT 30.1. The source conflict stays visible after the choice.": "আইটিটি ৩০.১-এর অমিলটি কীভাবে সামলাবেন বেছে নিন। বেছে নেওয়ার পরও উৎসের অসংগতি দেখা যাবে।",
+    "Working interpretation": "কার্যকর ব্যাখ্যা",
+    "Use Tk 1,15,000 for the amount check": "পরিমাণ যাচাইয়ে ১,১৫,০০০ টাকা ধরুন",
+    "Basis: the amendment’s correction paragraph and the lot table agree.": "ভিত্তি: সংশোধনীর অনুচ্ছেদ ও লট সারণি একমত।",
+    "Leave the value unresolved": "পরিমাণটি অমীমাংসিত রাখুন",
+    "Seek clarification before comparing the guarantee.": "গ্যারান্টি মেলানোর আগে ব্যাখ্যা চেয়ে নিন।",
+    "Save review choice": "সিদ্ধান্ত সংরক্ষণ করুন",
+    "Print sample report": "নমুনা প্রতিবেদন প্রিন্ট করুন",
+    "This clears the current sample choices and brings back Guarantee A.": "এতে বর্তমান নমুনার সিদ্ধান্তগুলো মুছে যাবে এবং গ্যারান্টি ক ফিরে আসবে।",
+    "Reset review": "পর্যালোচনা রিসেট করুন",
+    "Keep working": "কাজ চালিয়ে যান",
+    "Close dialog": "ডায়ালগ বন্ধ করুন",
+    "Review workspace": "পর্যালোচনার ওয়ার্কস্পেস",
+    "ICT goods · Tender 1355954 · Lot 1": "আইসিটি পণ্য · দরপত্র ১৩৫৫৯৫৪ · লট ১",
+    "View report": "প্রতিবেদন দেখুন",
+    "How it works": "যেভাবে কাজ করে",
+    "Return to my review": "আমার পর্যালোচনায় ফিরুন",
+    "Previous row · historical evidence": "আগের সারি · পুরোনো প্রমাণ",
+    "Source version": "উৎসের সংস্করণ",
+    "ITT 30.1 · Tender security": "আইটিটি ৩০.১ · দরপত্র জামানত",
+    "Previous row": "আগের সারি",
+    "Amendment 1": "সংশোধনী ১",
+    "No expiry evidence is included in this sample.": "এই নমুনায় মেয়াদের কোনো প্রমাণ নেই।",
+    "Unknown": "অজানা",
+    "The tender is public. The guarantees and reviewer choices are fictional.": "দরপত্রটি সরকারি ও উন্মুক্ত। গ্যারান্টি ও পর্যালোচকের সিদ্ধান্তগুলো কাল্পনিক।",
+    "Hide scenario": "উদাহরণ লুকান",
+    "Try a scenario": "একটি উদাহরণ চেষ্টা করুন",
+    "Reset sample": "নমুনা রিসেট করুন",
+    "Sample reset. The source is ready for review.": "নমুনা রিসেট হয়েছে। উৎস পর্যালোচনার জন্য প্রস্তুত।",
+    "Replacement applied. The amount matches. Guarantee expiry is still unknown.": "নতুন গ্যারান্টি যুক্ত হয়েছে। পরিমাণ মিলেছে। গ্যারান্টির মেয়াদ এখনও অজানা।",
+    "Scenario opened. The active evidence stays unchanged.": "উদাহরণ খোলা হয়েছে। সক্রিয় প্রমাণপত্র অপরিবর্তিত থাকবে।",
+    "Scenario closed.": "উদাহরণ বন্ধ হয়েছে।",
+    "Scenario reset to Tk 1,00,000.": "উদাহরণ ১,০০,০০০ টাকায় রিসেট হয়েছে।",
+    "Working value recorded. Guarantee A is Tk 15,000 short.": "কার্যকর পরিমাণ নথিভুক্ত হয়েছে। গ্যারান্টি ক ১৫,০০০ টাকা কম।",
+    "Source remains unresolved. No amount result has been assigned.": "উৎসের অসংগতি অমীমাংসিত। কোনো পরিমাণের ফল নির্ধারণ করা হয়নি।",
+    "Printing could not be opened.": "প্রিন্ট খোলা যায়নি।",
+    // Tutorial
+    "HOW THE DEMO WORKS": "ডেমো যেভাবে কাজ করে",
+    "Spot the change": "পরিবর্তনটি খুঁজুন",
+    "One amendment, two readings. The demo starts at the conflict.": "একটি সংশোধনী, দুই রকম পাঠ। ডেমো শুরু হয় এই অসংগতি থেকে।",
+    "Review the amount": "পরিমাণ পর্যালোচনা করুন",
+    "Pick the working value. Guarantee A comes up Tk 15,000 short.": "কার্যকর পরিমাণ বেছে নিন। গ্যারান্টি ক-তে ১৫,০০০ টাকা কম পড়ে।",
+    "Replace the evidence": "প্রমাণপত্র বদলান",
+    "Swap in Guarantee B. The amount now matches.": "গ্যারান্টি খ যুক্ত করুন। এবার পরিমাণ মিলে যায়।",
+    "Try any amount": "যেকোনো পরিমাণ লিখে দেখুন",
+    "Open a scenario, type 1,14,999, then reset whenever you like.": "একটি উদাহরণ খুলুন, ১,১৪,৯৯৯ লিখুন, তারপর যখন খুশি রিসেট করুন।",
+    "ITT 30.1 · TENDER SECURITY": "আইটিটি ৩০.১ · দরপত্র জামানত",
+    "REQUIREMENT · WORKING VALUE": "শর্ত · কার্যকর পরিমাণ",
+    "Use Tk 1,15,000": "১,১৫,০০০ টাকা ধরুন",
+    "MY EVIDENCE · FICTIONAL": "আমার প্রমাণপত্র · কাল্পনিক",
+    "SCENARIO COPY · TRY AN AMOUNT": "উদাহরণের কপি · পরিমাণ লিখে দেখুন",
+    "1,14,999": "১,১৪,৯৯৯",
+    "Close tutorial": "টিউটোরিয়াল বন্ধ করুন",
+    "Replay animation": "অ্যানিমেশন আবার দেখুন",
+    "Don’t show again": "আর দেখাবেন না",
+    "Back": "পেছনে",
+    "Next": "পরবর্তী",
+    "Start the demo": "ডেমো শুরু করুন",
+    "Step": "ধাপ"
+  };
+
+  // Static markup that contains tags, keyed by data-i18n="key".
+  const HTML = {
+    "hero-title": "দরপত্র বদলেছে।<br><em>শুরু হোক সেখান থেকেই।</em>",
+    "paper-meta": "দরপত্র ১৩৫৫৯৫৪ <span>সংশোধনী ০১</span>",
+    "about-goal": "<strong>আমাদের চূড়ান্ত লক্ষ্য</strong><br>প্রথমবারের ও ছোট দরদাতারা যেন সমান সুযোগে সরকারি চুক্তির জন্য প্রতিযোগিতা করতে পারেন। এই কাজ ছোট উদ্যোগের বিকাশ নিয়ে জাতিসংঘের টেকসই উন্নয়ন লক্ষ্যমাত্রা ৮.৩-কে সমর্থন করে।",
+    "case-note": "<strong>ডেমো · নমুনা ফলাফল</strong><br>কাল্পনিক দরদাতার উদাহরণে ১,০০,০০০ টাকার গ্যারান্টি ১,১৫,০০০ টাকার কার্যকর পরিমাণের চেয়ে ১৫,০০০ টাকা কম পড়বে। মেয়াদ আলাদাভাবে যাচাই করতে হবে।",
+    // In Bangla mode the Bangla tagline becomes its English counterpart.
+    "tagline": "See the change first. Keep the decision in human hands."
+  };
+
+  const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
+  let lang = "en";
+  try { lang = localStorage.getItem(STORAGE_KEY) === "bn" ? "bn" : "en"; } catch { /* default English */ }
+
+  const tr = (text) => (lang === "bn" && Object.prototype.hasOwnProperty.call(STR, text) ? STR[text] : text);
+  const digits = (value) => (lang === "bn" ? String(value).replace(/[0-9]/g, (d) => BN_DIGITS[d]) : String(value));
+
+  function applyStatic() {
+    const root = document.documentElement;
+    root.lang = lang;
+    document.title = tr("TenderLens BD — Start with what changed");
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
+      const key = el.dataset.i18n;
+      const en = el.dataset.en;
+      el.innerHTML = lang === "bn" ? (key ? HTML[key] ?? en : tr(en.trim())) : en;
+      if (key === "tagline") el.lang = lang === "bn" ? "en" : "bn";
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      if (el.dataset.enAria === undefined) el.dataset.enAria = el.getAttribute("aria-label") || "";
+      el.setAttribute("aria-label", tr(el.dataset.enAria));
+    });
+  }
+
+  function set(next) {
+    const value = next === "bn" ? "bn" : "en";
+    if (value === lang) return;
+    lang = value;
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch { /* storage blocked: this visit only */ }
+    applyStatic();
+    document.dispatchEvent(new CustomEvent("tenderlens:lang", { detail: { lang } }));
+  }
+
+  window.TL_I18N = Object.freeze({ get lang() { return lang; }, tr, digits, set });
+  applyStatic();
+})();

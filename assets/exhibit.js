@@ -2,6 +2,8 @@
   "use strict";
 
   const mounted = new WeakMap();
+  // Translated text when the visitor switches to Bangla (assets/i18n.js).
+  const T = (text) => (window.TL_I18N ? window.TL_I18N.tr(text) : text);
   const period = 2000;
   const icons = {
     source: '<path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8m-8 3h6"/>',
@@ -47,19 +49,19 @@
 
   function buildFace(face, index) {
     return `<div class="tlx-face${index ? "" : " tlx-face-on"}" aria-hidden="${Boolean(index)}">
-      ${face.line ? `<span class="tlx-kicker">${face.line}</span>` : ""}
-      ${face.title ? `<span class="tlx-casename">${face.title}</span>` : ""}
-      ${face.old ? `<del class="tlx-old">${face.old}</del>` : ""}
+      ${face.line ? `<span class="tlx-kicker">${T(face.line)}</span>` : ""}
+      ${face.title ? `<span class="tlx-casename">${T(face.title)}</span>` : ""}
+      ${face.old ? `<del class="tlx-old">${T(face.old)}</del>` : ""}
       ${face.badge ? `<span class="tlx-seal tlx-seal-${face.badge}">${icon(face.badge)}</span>` : ""}
-      <strong class="tlx-value"${face.lang ? ' lang="bn"' : ""}>${face.value}</strong>
-      <span class="tlx-note">${face.note}</span>
+      <strong class="tlx-value"${face.lang ? ' lang="bn"' : ""}>${T(face.value)}</strong>
+      <span class="tlx-note">${T(face.note)}</span>
     </div>`;
   }
   function buildTile(tile) {
     return `<article class="tlx-tile tlx-${tile.key}">
-      <div class="tlx-label">${icon(tile.icon)}<h3>${tile.name}</h3></div>
+      <div class="tlx-label">${icon(tile.icon)}<h3>${T(tile.name)}</h3></div>
       <div class="tlx-faces">${tile.faces.map(buildFace).join("")}</div>
-      <span class="tlx-disclosure">Demo · mock output</span>
+      <span class="tlx-disclosure">${T("Demo · mock output")}</span>
     </article>`;
   }
 
@@ -98,7 +100,7 @@
     function setButton(button, paused, scope, iconOnly = false) {
       if (!button) return;
       // The label itself carries the state, so no aria-pressed (CL-R2-3).
-      const label = (paused ? "Play " : "Pause ") + scope;
+      const label = T((paused ? "Play " : "Pause ") + scope);
       button.setAttribute("aria-label", label);
       button.title = label;
       // Replacing the children retains the button and its focus.
@@ -189,19 +191,25 @@
       heroHost.addEventListener("pointerleave", resetTilt, opts);
     }
 
-    if (collageHost) {
-      collageHost.innerHTML = `<div class="tlx-collage"><div class="tlx-grid">
+    let collage = null;
+    function gridHTML() {
+      return `<div class="tlx-grid">
         ${tiles.map(buildTile).join("")}
         <div class="tlx-controls">
           <button type="button" class="tlx-toggle"></button>
-          <div class="tlx-source-links"><span>Public notices</span>
-            <a href="https://www.eprocure.gov.bd/resources/common/ViewTender.jsp?id=1355954" target="_blank" rel="noopener noreferrer">Tender 1355954<span class="sr-only"> (opens in new tab)</span></a>
-            <a href="https://www.eprocure.gov.bd/resources/common/ViewTender.jsp?id=1189652" target="_blank" rel="noopener noreferrer">Tender 1189652<span class="sr-only"> (opens in new tab)</span></a>
+          <div class="tlx-source-links"><span>${T("Public notices")}</span>
+            <a href="https://www.eprocure.gov.bd/resources/common/ViewTender.jsp?id=1355954" target="_blank" rel="noopener noreferrer">${T("Tender 1355954")}<span class="sr-only">${T(" (opens in new tab)")}</span></a>
+            <a href="https://www.eprocure.gov.bd/resources/common/ViewTender.jsp?id=1189652" target="_blank" rel="noopener noreferrer">${T("Tender 1189652")}<span class="sr-only">${T(" (opens in new tab)")}</span></a>
           </div>
         </div>
-      </div></div>`;
-      const collage = collageHost.querySelector(".tlx-collage");
+      </div>`;
+    }
+    // Builds (or rebuilds, after a language switch) the tiles inside the persistent .tlx-collage wrapper.
+    function renderGrid() {
+      const toggleHadFocus = document.activeElement === controls;
+      collage.innerHTML = gridHTML();
       cards = [...collage.querySelectorAll(".tlx-tile")];
+      positions.fill(0);
       controls = collage.querySelector(".tlx-toggle");
       setButton(controls, userPaused, "collage");
       controls.addEventListener("click", () => {
@@ -209,6 +217,15 @@
         setButton(controls, userPaused, "collage");
         sync();
       }, opts);
+      if (toggleHadFocus) controls.focus();
+      timers.forEach(clearTimeout);
+      running = false;
+      sync();
+    }
+    if (collageHost) {
+      collageHost.innerHTML = `<div class="tlx-collage"></div>`;
+      collage = collageHost.querySelector(".tlx-collage");
+      renderGrid();
       collage.addEventListener("pointerenter", (event) => {
         if (event.pointerType !== "touch") { hovering = true; sync(); }
       }, opts);
@@ -220,6 +237,10 @@
       }, opts);
       onScreen(collage, (visible) => { collageVisible = visible; sync(); });
     }
+    document.addEventListener("tenderlens:lang", () => {
+      if (collage) renderGrid();
+      setButton(heroControl, heroPaused, "hero animation", true);
+    }, opts);
     onScreen(heroHost, (visible) => {
       heroVisible = visible;
       if (visible) prepareHero();

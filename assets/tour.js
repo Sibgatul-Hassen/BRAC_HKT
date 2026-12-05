@@ -9,6 +9,9 @@
     tick: '<path d="m5 12 4 4L19 6"/>',
     reset: '<path d="M4 5v5h5M5 10a7 7 0 1 1 0 5"/>'
   };
+  // Translated text when the visitor switches to Bangla (assets/i18n.js).
+  const T = (text) => (window.TL_I18N ? window.TL_I18N.tr(text) : text);
+  const D = (value) => (window.TL_I18N ? window.TL_I18N.digits(value) : String(value));
   const icon = (name, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${paths[name]}</svg>`;
   // The same 3D highlighter pen as the site pointer (assets/pen.js), with its own gradient ids.
   const pen = `<span class="tt-pen"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
@@ -32,42 +35,42 @@
     {
       title: "Spot the change",
       text: "One amendment, two readings. The demo starts at the conflict.",
-      stage: `<div class="tt-paper">
-          <span class="tt-meta">ITT 30.1 · TENDER SECURITY</span>
-          <span class="tt-old">Tk 1,00,000</span>
-          <span class="tt-new">Tk 1,15,000</span>
+      stage: () => `<div class="tt-paper">
+          <span class="tt-meta">${T("ITT 30.1 · TENDER SECURITY")}</span>
+          <span class="tt-old">${T("Tk 1,00,000")}</span>
+          <span class="tt-new">${T("Tk 1,15,000")}</span>
           <span class="tt-words">“Taka One Lakh only”</span>
-          <span class="tt-pill tt-amber tt-pop">${icon("warn")}Source conflict</span>
+          <span class="tt-pill tt-amber tt-pop">${icon("warn")}${T("Source conflict")}</span>
         </div>`
     },
     {
       title: "Review the amount",
       text: "Pick the working value. Guarantee A comes up Tk 15,000 short.",
-      stage: `<div class="tt-paper">
-          <span class="tt-meta">REQUIREMENT · WORKING VALUE</span>
-          <span class="tt-btn">Review working value${pen}</span>
-          <span class="tt-radio"><i></i>Use Tk 1,15,000</span>
-          <span class="tt-pill tt-red tt-banner">${icon("short")}Tk 15,000 short</span>
+      stage: () => `<div class="tt-paper">
+          <span class="tt-meta">${T("REQUIREMENT · WORKING VALUE")}</span>
+          <span class="tt-btn">${T("Review working value")}${pen}</span>
+          <span class="tt-radio"><i></i>${T("Use Tk 1,15,000")}</span>
+          <span class="tt-pill tt-red tt-banner">${icon("short")}${T("Tk 15,000 short")}</span>
           <span class="tt-bn" lang="bn">আরও ১৫,০০০ টাকা প্রয়োজন</span>
         </div>`
     },
     {
       title: "Replace the evidence",
       text: "Swap in Guarantee B. The amount now matches.",
-      stage: `<div class="tt-flipwrap"><div class="tt-flip">
-          <div class="tt-face tt-face-a"><span class="tt-meta">MY EVIDENCE · FICTIONAL</span><b>Guarantee A</b><span class="tt-amt">Tk 1,00,000</span><span class="tt-pill tt-red">${icon("short")}Tk 15,000 short</span></div>
-          <div class="tt-face tt-face-b"><span class="tt-meta">MY EVIDENCE · FICTIONAL</span><b>Guarantee B</b><span class="tt-amt">Tk 1,15,000</span><span class="tt-pill tt-green">${icon("tick")}Meets reviewed amount</span></div>
+      stage: () => `<div class="tt-flipwrap"><div class="tt-flip">
+          <div class="tt-face tt-face-a"><span class="tt-meta">${T("MY EVIDENCE · FICTIONAL")}</span><b>${T("Guarantee A")}</b><span class="tt-amt">${T("Tk 1,00,000")}</span><span class="tt-pill tt-red">${icon("short")}${T("Tk 15,000 short")}</span></div>
+          <div class="tt-face tt-face-b"><span class="tt-meta">${T("MY EVIDENCE · FICTIONAL")}</span><b>${T("Guarantee B")}</b><span class="tt-amt">${T("Tk 1,15,000")}</span><span class="tt-pill tt-green">${icon("tick")}${T("Meets reviewed amount")}</span></div>
         </div></div>`
     },
     {
       title: "Try any amount",
       text: "Open a scenario, type 1,14,999, then reset whenever you like.",
-      stage: `<div class="tt-paper">
-          <span class="tt-meta">SCENARIO COPY · TRY AN AMOUNT</span>
-          <span class="tt-field"><span class="tt-type">1,14,999</span></span>
-          <span class="tt-pill tt-red tt-result">${icon("short")}Tk 1 short</span>
+      stage: () => `<div class="tt-paper">
+          <span class="tt-meta">${T("SCENARIO COPY · TRY AN AMOUNT")}</span>
+          <span class="tt-field"><span class="tt-type">${T("1,14,999")}</span></span>
+          <span class="tt-pill tt-red tt-result">${icon("short")}${T("Tk 1 short")}</span>
           <span class="tt-bn" lang="bn">আরও ১ টাকা প্রয়োজন</span>
-          <span class="tt-reset">${icon("reset")}Reset</span>
+          <span class="tt-reset">${icon("reset")}${T("Reset")}</span>
         </div>`
     }
   ];
@@ -87,19 +90,19 @@
     dialog.className = "tt";
     dialog.setAttribute("aria-labelledby", "tt-title");
     dialog.innerHTML = `<div class="tt-panel">
-      <button class="modal-close tt-close" type="button" aria-label="Close tutorial">×</button>
-      <h2 class="eyebrow tt-kicker" id="tt-title"><span aria-hidden="true"></span> HOW THE DEMO WORKS · <b class="tt-count">1 / ${steps.length}</b></h2>
+      <button class="modal-close tt-close" type="button" aria-label="${T("Close tutorial")}">×</button>
+      <h2 class="eyebrow tt-kicker" id="tt-title"><span aria-hidden="true"></span> ${T("HOW THE DEMO WORKS")} · <b class="tt-count">${D(1)} / ${D(steps.length)}</b></h2>
       <div class="tt-slides">${steps.map((s, i) => `<section class="tt-slide" aria-labelledby="tt-step-${i}">
         <div class="tt-stagewrap">
-          <div class="tt-stage tt-s${i + 1}" aria-hidden="true"><span class="tt-num">0${i + 1}</span>${s.stage}</div>
-          <button type="button" class="tt-replay" aria-label="Replay animation">${icon("reset")}</button>
+          <div class="tt-stage tt-s${i + 1}" aria-hidden="true"><span class="tt-num">${D("0" + (i + 1))}</span>${s.stage()}</div>
+          <button type="button" class="tt-replay" aria-label="${T("Replay animation")}">${icon("reset")}</button>
         </div>
-        <h3 id="tt-step-${i}">${s.title}</h3><p>${s.text}</p></section>`).join("")}</div>
+        <h3 id="tt-step-${i}">${T(s.title)}</h3><p>${T(s.text)}</p></section>`).join("")}</div>
       <p class="sr-only" aria-live="polite"></p>
       <div class="tt-foot">
-        <label class="tt-check"><input type="checkbox"> Don’t show again</label>
-        <div class="tt-dots">${steps.map((s, i) => `<button type="button" data-tt-go="${i}" aria-label="Step ${i + 1} of ${steps.length}: ${s.title}"></button>`).join("")}</div>
-        <div class="tt-nav"><button type="button" class="tt-prev">Back</button><button type="button" class="button tt-next">Next</button></div>
+        <label class="tt-check"><input type="checkbox"> ${T("Don’t show again")}</label>
+        <div class="tt-dots">${steps.map((s, i) => `<button type="button" data-tt-go="${i}" aria-label="${T("Step")} ${D(i + 1)}/${D(steps.length)}: ${T(s.title)}"></button>`).join("")}</div>
+        <div class="tt-nav"><button type="button" class="tt-prev">${T("Back")}</button><button type="button" class="button tt-next">${T("Next")}</button></div>
       </div></div>`;
     document.body.append(dialog);
 
@@ -144,13 +147,13 @@
       slide.classList.toggle("is-before", i < index);
     });
     dots.forEach((dot, i) => (i === index ? dot.setAttribute("aria-current", "step") : dot.removeAttribute("aria-current")));
-    count.textContent = `${index + 1} / ${steps.length}`;
+    count.textContent = `${D(index + 1)} / ${D(steps.length)}`;
     const first = index === 0;
     if (first && document.activeElement === prev) next.focus();
     prev.disabled = first;
     prev.classList.toggle("is-hidden", first);
-    next.textContent = index === steps.length - 1 ? "Start the demo" : "Next";
-    live.textContent = `Step ${index + 1} of ${steps.length}. ${steps[index].title}. ${steps[index].text}`;
+    next.textContent = T(index === steps.length - 1 ? "Start the demo" : "Next");
+    live.textContent = `${T("Step")} ${D(index + 1)}/${D(steps.length)}. ${T(steps[index].title)}. ${T(steps[index].text)}`;
     if (changed) play(slides[index]);
   }
 
@@ -183,6 +186,11 @@
     if (reduce.matches) finish();
     else closeTimer = window.setTimeout(finish, 230);
   }
+
+  // After a language switch, rebuild the dialog the next time it opens.
+  document.addEventListener("tenderlens:lang", () => {
+    if (dialog && !dialog.open) { dialog.remove(); dialog = null; }
+  });
 
   window.TenderTour = Object.freeze({ open, close, shouldAutoOpen: () => !isHidden() });
 })();

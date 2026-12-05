@@ -24,14 +24,18 @@
     play: '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/>',
     close: '<path d="m6 6 12 12M18 6 6 18"/>'
   };
+  // Translated text when the visitor switches to Bangla (assets/i18n.js).
+  const T = (text) => (window.TL_I18N ? window.TL_I18N.tr(text) : text);
+  const isBN = () => Boolean(window.TL_I18N && window.TL_I18N.lang === "bn");
+  const D = (value) => (window.TL_I18N ? window.TL_I18N.digits(value) : String(value));
   function icon(key) {
     return `<svg class="tw-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${symbols[key]}</svg>`;
   }
   function pill(label, tone, glyph) {
-    return `<span class="tw-pill tw-${tone}">${icon(glyph)}${label}</span>`;
+    return `<span class="tw-pill tw-${tone}">${icon(glyph)}${T(label)}</span>`;
   }
   function control(action, label, glyph, style="secondary") {
-    return `<button type="button" class="tw-btn tw-btn-${style}" data-tw-action="${action}">${glyph ? icon(glyph) : ""}${label}</button>`;
+    return `<button type="button" class="tw-btn tw-btn-${style}" data-tw-action="${action}">${glyph ? icon(glyph) : ""}${T(label)}</button>`;
   }
   function newReview() {
     return { version: "amendment", reviewed: false, evidence: "initial", scenario: false, scenarioAmount: "1,00,000", guide: null, modal: "", message: "", events: [] };
@@ -58,17 +62,17 @@
     const escapeAttribute = value => value.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     function announce(text) {
       const live = document.getElementById("live-announcer") || select(".tw-a11y-live");
-      if(live) live.textContent = text;
+      if(live) live.textContent = T(text);
     }
     function stepSelector() {
-      return `<div class="tw-stepper" role="tablist" aria-label="Review steps">${stepNames.map((name,i)=>`<button id="${uid}-tab-${i+1}" role="tab" type="button" data-tw-action="step-${i+1}" aria-controls="${uid}-step" aria-selected="${activeStep()===i+1}" tabindex="${activeStep()===i+1 ? "0" : "-1"}"><span>${i+1}</span>${name}</button>`).join("")}</div>`;
+      return `<div class="tw-stepper" role="tablist" aria-label="${T("Review steps")}">${stepNames.map((name,i)=>`<button id="${uid}-tab-${i+1}" role="tab" type="button" data-tw-action="step-${i+1}" aria-controls="${uid}-step" aria-selected="${activeStep()===i+1}" tabindex="${activeStep()===i+1 ? "0" : "-1"}"><span>${D(i+1)}</span>${T(name)}</button>`).join("")}</div>`;
     }
     function openStep(n) {
       state.guide = n === actualStep() ? null : n;
       state.version = "amendment";
       state.message = "";
       render("step-"+n);
-      announce((state.guide === null ? "Current review. " : "Guided example. ")+stepBanners[n-1]);
+      announce(T(state.guide === null ? "Current review. " : "Guided example. ")+T(stepBanners[n-1]));
     }
     function keydown(e) {
       const action = e.target.closest?.("[data-tw-action]")?.dataset.twAction || "";
@@ -84,31 +88,31 @@
     }
     function sourcePanel() {
       const old = state.version === "original";
-      return `<section class="tw-card tw-source" aria-labelledby="${uid}-source"><div class="tw-card-head">${icon("doc")}<h3 id="${uid}-source">Tender source</h3></div>
-        <div class="tw-paper"><div class="tw-doc-label">Tender data sheet <span>ITT 30.1</span></div><h4>Tender security</h4>
-        <div class="tw-paper-money">${old ? "Tk 1,00,000" : "<del>Tk 1,00,000</del><mark>Tk 1,15,000</mark>"}</div>
-        <p>${old ? "The previous row records one lakh taka. The published lot amount already lists Tk 1,15,000." : "The correction paragraph states <span class=tw-citation>one lakh fifteen thousand</span>. The revised row still spells out <q>Taka One Lakh only</q>."}</p>
-        <small>${old ? "Prior row reconstructed from the corrigendum." : "Reconstruction from amendment 1, lot 1."}</small></div>
-        <a class="tw-text-link" href="${noticeUrl}" target="_blank" rel="noopener noreferrer">Open official notice ${icon("external")}<span class="sr-only"> (opens in new tab)</span></a></section>`;
+      return `<section class="tw-card tw-source" aria-labelledby="${uid}-source"><div class="tw-card-head">${icon("doc")}<h3 id="${uid}-source">${T("Tender source")}</h3></div>
+        <div class="tw-paper"><div class="tw-doc-label">${T("Tender data sheet")} <span>${T("ITT 30.1")}</span></div><h4>${T("Tender security")}</h4>
+        <div class="tw-paper-money">${old ? T("Tk 1,00,000") : `<del>${T("Tk 1,00,000")}</del><mark>${T("Tk 1,15,000")}</mark>`}</div>
+        <p>${T(old ? "The previous row records one lakh taka. The published lot amount already lists Tk 1,15,000." : "The correction paragraph states <span class=tw-citation>one lakh fifteen thousand</span>. The revised row still spells out <q>Taka One Lakh only</q>.")}</p>
+        <small>${T(old ? "Prior row reconstructed from the corrigendum." : "Reconstruction from amendment 1, lot 1.")}</small></div>
+        <a class="tw-text-link" href="${noticeUrl}" target="_blank" rel="noopener noreferrer">${T("Open official notice")} ${icon("external")}<span class="sr-only">${T(" (opens in new tab)")}</span></a></section>`;
     }
     function decisionPanel() {
       const view = viewed();
       const old = state.version === "original";
-      return `<section class="tw-card" aria-labelledby="${uid}-decision"><div class="tw-card-head">${icon("link")}<h3 id="${uid}-decision">${narrow.matches ? "Action" : "Requirement"}</h3></div>
-        ${pill("Source conflict","amber","warn")}<h4 class="tw-name">Bid security amount</h4>
-        <p>${old ? "The prior row and the lot table differ. Switch to Amendment 1 to review the correction." : "The revised digits and the wording in the same row disagree. Review the amount to use for this check."}</p>
-        <dl class="tw-dl"><div><dt>Scope</dt><dd>Lot 1 · Amount only</dd></div><div><dt>Working value</dt><dd>${view.reviewed ? "Tk 1,15,000" : "Awaiting review"}</dd></div></dl>
-        ${old ? control("amendment","View amendment","change") : view.reviewed ? `<p class="tw-confirm">${icon("tick")} Reviewed by bid lead using the correction paragraph and lot table.</p>${state.guide === null && view.evidence === "initial" ? control("replace","Request replacement","change","primary") : ""}` : state.guide === null ? control("open-review","Review working value",null,"primary") : ""}</section>`;
+      return `<section class="tw-card" aria-labelledby="${uid}-decision"><div class="tw-card-head">${icon("link")}<h3 id="${uid}-decision">${T(narrow.matches ? "Action" : "Requirement")}</h3></div>
+        ${pill("Source conflict","amber","warn")}<h4 class="tw-name">${T("Bid security amount")}</h4>
+        <p>${T(old ? "The prior row and the lot table differ. Switch to Amendment 1 to review the correction." : "The revised digits and the wording in the same row disagree. Review the amount to use for this check.")}</p>
+        <dl class="tw-dl"><div><dt>${T("Scope")}</dt><dd>${T("Lot 1 · Amount only")}</dd></div><div><dt>${T("Working value")}</dt><dd>${T(view.reviewed ? "Tk 1,15,000" : "Awaiting review")}</dd></div></dl>
+        ${old ? control("amendment","View amendment","change") : view.reviewed ? `<p class="tw-confirm">${icon("tick")} ${T("Reviewed by bid lead using the correction paragraph and lot table.")}</p>${state.guide === null && view.evidence === "initial" ? control("replace","Request replacement","change","primary") : ""}` : state.guide === null ? control("open-review","Review working value",null,"primary") : ""}</section>`;
     }
     function evidencePanel() {
       const view = viewed();
       const record = getEvidence();
       const old = state.version === "original";
       const status = old ? pill("Historical source","neutral","open") : view.reviewed ? pill(record.gap, record.tone, record.tone === "green" ? "tick" : "short") : pill("Waiting for review","neutral","open");
-      return `<section class="tw-card" aria-labelledby="${uid}-evidence"><div class="tw-card-head">${icon("evidence")}<h3 id="${uid}-evidence">My evidence</h3></div>
-        ${status}<h4 class="tw-name">${record.name}</h4><p class="tw-meta">Fictional bank document</p><div class="tw-figure">${record.amount}</div>
-        <p>${old ? "The active evidence belongs to the Amendment 1 review." : view.reviewed ? record.next : "Choose the source basis before comparing the guarantee."}</p>
-        ${!old && view.reviewed && view.evidence === "initial" ? `<p class="tw-local" lang="bn">আরও ১৫,০০০ টাকা প্রয়োজন</p>` : !old && view.reviewed ? '<p class="tw-confirm">'+icon("tick")+'Replacement recorded</p>' : ""}
+      return `<section class="tw-card" aria-labelledby="${uid}-evidence"><div class="tw-card-head">${icon("evidence")}<h3 id="${uid}-evidence">${T("My evidence")}</h3></div>
+        ${status}<h4 class="tw-name">${T(record.name)}</h4><p class="tw-meta">${T("Fictional bank document")}</p><div class="tw-figure">${T(record.amount)}</div>
+        <p>${T(old ? "The active evidence belongs to the Amendment 1 review." : view.reviewed ? record.next : "Choose the source basis before comparing the guarantee.")}</p>
+        ${!old && view.reviewed && view.evidence === "initial" ? `<p class="tw-local" lang="bn">আরও ১৫,০০০ টাকা প্রয়োজন</p>` : !old && view.reviewed ? `<p class="tw-confirm">${icon("tick")}${T("Replacement recorded")}</p>` : ""}
         </section>`;
     }
     function scenarioResult(raw) {
@@ -120,7 +124,7 @@
       if(amount===115000) return {label:"Meets reviewed amount",tone:"green",glyph:"tick"};
       if(amount>115000) return {label:"Above reviewed amount · check for an excess rule",tone:"amber",glyph:"warn"};
       const gap=115000-amount;
-      return {label:"Tk "+numberEN.format(gap)+" short",bangla:"আরও "+numberBN.format(gap)+" টাকা প্রয়োজন",tone:"red",glyph:"short"};
+      return {label:isBN() ? numberBN.format(gap)+" টাকা কম" : "Tk "+numberEN.format(gap)+" short",bangla:"আরও "+numberBN.format(gap)+" টাকা প্রয়োজন",tone:"red",glyph:"short"};
     }
     function resultText(result) {
       if(result.error) return "";
@@ -129,10 +133,10 @@
     function scenario() {
       if (!state.scenario) return "";
       const result=scenarioResult(state.scenarioAmount);
-      return `<section class="tw-scenario" aria-labelledby="${uid}-scenario-title"><div><span class="tw-overline">Scenario copy · Demo · mock output</span><h3 id="${uid}-scenario-title">Try an amount</h3><p>The official notice and saved review stay unchanged. The scenario working value is <strong>Tk 1,15,000</strong>.</p>
-        <label for="${uid}-amount">Fictional guarantee amount in taka</label><div class="tw-amount-entry"><input type="text" id="${uid}-amount" data-tw-scenario-amount inputmode="numeric" autocomplete="off" maxlength="32" aria-invalid="${!!result.error}" aria-describedby="${uid}-scenario-hint ${uid}-scenario-error" value="${escapeAttribute(state.scenarioAmount)}">${control("scenario-reset","Reset","reset","secondary")}</div>
-        <p class="tw-scenario-hint" id="${uid}-scenario-hint">Try 1,14,999 or ১,১৪,৯৯৯. Bangla and English digits are supported.</p>
-        <p class="tw-scenario-error" id="${uid}-scenario-error" aria-live="polite">${result.error || ""}</p></div>
+      return `<section class="tw-scenario" aria-labelledby="${uid}-scenario-title"><div><span class="tw-overline">${T("Scenario copy · Demo · mock output")}</span><h3 id="${uid}-scenario-title">${T("Try an amount")}</h3><p>${T("The official notice and saved review stay unchanged. The scenario working value is <strong>Tk 1,15,000</strong>.")}</p>
+        <label for="${uid}-amount">${T("Fictional guarantee amount in taka")}</label><div class="tw-amount-entry"><input type="text" id="${uid}-amount" data-tw-scenario-amount inputmode="numeric" autocomplete="off" maxlength="32" aria-invalid="${!!result.error}" aria-describedby="${uid}-scenario-hint ${uid}-scenario-error" value="${escapeAttribute(state.scenarioAmount)}">${control("scenario-reset","Reset","reset","secondary")}</div>
+        <p class="tw-scenario-hint" id="${uid}-scenario-hint">${T("Try 1,14,999 or ১,১৪,৯৯৯. Bangla and English digits are supported.")}</p>
+        <p class="tw-scenario-error" id="${uid}-scenario-error" aria-live="polite">${result.error ? T(result.error) : ""}</p></div>
         <div class="tw-scenario-result" data-tw-scenario-result role="status">${resultText(result)}</div></section>`;
     }
     function editScenario() {
@@ -141,7 +145,7 @@
       state.scenarioAmount=field.value;
       const r=scenarioResult(field.value);
       field.setAttribute("aria-invalid",String(!!r.error));
-      select("#"+uid+"-scenario-error").textContent=r.error || "";
+      select("#"+uid+"-scenario-error").textContent=r.error ? T(r.error) : "";
       select("[data-tw-scenario-result]").innerHTML=resultText(r);
     }
     function input(event) {
@@ -149,41 +153,41 @@
     }
     function report() {
       const ev = getEvidence();
-      return `<article class="tw-report"><span class="tw-overline">TenderLens BD · ${state.guide === null ? "Sample report" : "Guided example report"}</span><h3>Bid readiness review</h3>
-        <p>Department of Social Services · Tender 1355954 · Lot 1 · Amendment 1</p>
-        <dl><div><dt>Security amount</dt><dd>${activeResult()}</dd></div><div><dt>Source discrepancy</dt><dd>Open · revised figures and words differ</dd></div>
-        <div><dt>Guarantee expiry</dt><dd>Unknown · expiry evidence required</dd></div><div><dt>Bidder evidence</dt><dd>${ev.name} · ${ev.amount} · fictional</dd></div>
-        <div><dt>Review basis</dt><dd>${viewed().reviewed ? "Working amount Tk 1,15,000, supported by the correction paragraph and lot table." : "Awaiting reviewer selection."}</dd></div>
-        <div><dt>Action history</dt><dd>${state.guide !== null ? "Guided example snapshot · saved review unchanged" : state.events.length ? state.events.join(" &middot; ") : "Sample opened"}</dd></div></dl>
-        <p>ITT 30.1. This report covers the recorded amount check. An expiry check and other tender obligations remain open.</p><p><a href="${noticeUrl}" target="_blank" rel="noopener noreferrer">Official tender and amendment<span class="sr-only"> (opens in new tab)</span></a></p>
-        <small>Demo · mock output. All bidder evidence and review actions are illustrative.</small></article>`;
+      return `<article class="tw-report"><span class="tw-overline">${isBN() ? "টেন্ডারলেন্স বিডি" : "TenderLens BD"} · ${T(state.guide === null ? "Sample report" : "Guided example report")}</span><h3>${T("Bid readiness review")}</h3>
+        <p>${T("Department of Social Services · Tender 1355954 · Lot 1 · Amendment 1")}</p>
+        <dl><div><dt>${T("Security amount")}</dt><dd>${T(activeResult())}</dd></div><div><dt>${T("Source discrepancy")}</dt><dd>${T("Open · revised figures and words differ")}</dd></div>
+        <div><dt>${T("Guarantee expiry")}</dt><dd>${T("Unknown · expiry evidence required")}</dd></div><div><dt>${T("Bidder evidence")}</dt><dd>${T(ev.name)} · ${T(ev.amount)} · ${T("fictional")}</dd></div>
+        <div><dt>${T("Review basis")}</dt><dd>${T(viewed().reviewed ? "Working amount Tk 1,15,000, supported by the correction paragraph and lot table." : "Awaiting reviewer selection.")}</dd></div>
+        <div><dt>${T("Action history")}</dt><dd>${state.guide !== null ? T("Guided example snapshot · saved review unchanged") : state.events.length ? state.events.map(T).join(" &middot; ") : T("Sample opened")}</dd></div></dl>
+        <p>${T("ITT 30.1. This report covers the recorded amount check. An expiry check and other tender obligations remain open.")}</p><p><a href="${noticeUrl}" target="_blank" rel="noopener noreferrer">${T("Official tender and amendment")}<span class="sr-only">${T(" (opens in new tab)")}</span></a></p>
+        <small>${T("Demo · mock output. All bidder evidence and review actions are illustrative.")}</small></article>`;
     }
     function dialog() {
       if (!state.modal) return "";
-      const title = {review: "Review working value", report: "Report preview", reset: "Reset sample review?"}[state.modal];
+      const title = T({review: "Review working value", report: "Report preview", reset: "Reset sample review?"}[state.modal]);
       let main = "";
-      if (state.modal === "review") main = `<form data-tw-form="review"><p>Choose how to handle the disagreement in ITT 30.1. The source conflict stays visible after the choice.</p>
-        <fieldset><legend>Working interpretation</legend><label class="tw-choice"><input required type="radio" name="basis" value="correction"><span><strong>Use Tk 1,15,000 for the amount check</strong><small>Basis: the amendment’s correction paragraph and the lot table agree.</small></span></label>
-        <label class="tw-choice"><input required type="radio" name="basis" value="unresolved"><span><strong>Leave the value unresolved</strong><small>Seek clarification before comparing the guarantee.</small></span></label></fieldset>
-        <button class="tw-btn tw-btn-primary" type="submit">Save review choice</button></form>`;
+      if (state.modal === "review") main = `<form data-tw-form="review"><p>${T("Choose how to handle the disagreement in ITT 30.1. The source conflict stays visible after the choice.")}</p>
+        <fieldset><legend>${T("Working interpretation")}</legend><label class="tw-choice"><input required type="radio" name="basis" value="correction"><span><strong>${T("Use Tk 1,15,000 for the amount check")}</strong><small>${T("Basis: the amendment’s correction paragraph and the lot table agree.")}</small></span></label>
+        <label class="tw-choice"><input required type="radio" name="basis" value="unresolved"><span><strong>${T("Leave the value unresolved")}</strong><small>${T("Seek clarification before comparing the guarantee.")}</small></span></label></fieldset>
+        <button class="tw-btn tw-btn-primary" type="submit">${T("Save review choice")}</button></form>`;
       if (state.modal === "report") main = `${report()}${control("print","Print sample report","print","primary")}`;
-      if (state.modal === "reset") main = `<p>This clears the current sample choices and brings back Guarantee A.</p><div class="tw-actions">${control("confirm-reset","Reset review","reset","primary")}${control("close","Keep working",null)}</div>`;
-      return `<dialog class="tw-dialog" aria-modal="true" aria-labelledby="${uid}-dlg-title"><div class="tw-dialog-pad"><button class="tw-close" type="button" data-tw-action="close" aria-label="Close dialog">${icon("close")}</button><h2 id="${uid}-dlg-title">${title}</h2>${main}</div></dialog>`;
+      if (state.modal === "reset") main = `<p>${T("This clears the current sample choices and brings back Guarantee A.")}</p><div class="tw-actions">${control("confirm-reset","Reset review","reset","primary")}${control("close","Keep working",null)}</div>`;
+      return `<dialog class="tw-dialog" aria-modal="true" aria-labelledby="${uid}-dlg-title"><div class="tw-dialog-pad"><button class="tw-close" type="button" data-tw-action="close" aria-label="${T("Close dialog")}">${icon("close")}</button><h2 id="${uid}-dlg-title">${title}</h2>${main}</div></dialog>`;
     }
     function render(focusAction = "") {
       if (disposed) return;
       const old = state.version === "original";
-      element.innerHTML = `<div class="tw-root ${viewed().reviewed ? "tw-reviewed" : ""}"><span class="tw-a11y-live" role="status" aria-live="polite"></span><div class="tw-top"><div class="tw-top-left">${typeof options.home === "function" ? control("home","Overview","back","quiet") : ""}<span class="tw-overline">Review workspace</span></div><span class="tw-demo">Demo · mock output</span></div>
-        <header class="tw-title"><div><span class="tw-overline">Department of Social Services</span><h2>Try the case</h2><p>ICT goods · Tender 1355954 · Lot 1</p></div>
+      element.innerHTML = `<div class="tw-root ${viewed().reviewed ? "tw-reviewed" : ""}"><span class="tw-a11y-live" role="status" aria-live="polite"></span><div class="tw-top"><div class="tw-top-left">${typeof options.home === "function" ? control("home","Overview","back","quiet") : ""}<span class="tw-overline">${T("Review workspace")}</span></div><span class="tw-demo">${T("Demo · mock output")}</span></div>
+        <header class="tw-title"><div><span class="tw-overline">${T("Department of Social Services")}</span><h2>${T("Try the case")}</h2><p>${T("ICT goods · Tender 1355954 · Lot 1")}</p></div>
         <div class="tw-actions">${control("report","View report","print")}${typeof options.tour === "function" ? control("tour","How it works","play","quiet") : ""}${typeof options.help === "function" ? control("help","Help","help","quiet") : ""}</div></header>
         ${stepSelector()}<section class="tw-panel" id="${uid}-step" role="tabpanel" aria-labelledby="${uid}-tab-${activeStep()}">
-        ${state.guide !== null ? `<div class="tw-guide"><p><b>Guided example</b> · Your review is still on step ${actualStep()}.</p>${control("return-review","Return to my review","back","quiet")}</div>` : ""}
+        ${state.guide !== null ? `<div class="tw-guide"><p>${isBN() ? `<b>নির্দেশিত উদাহরণ</b> · আপনার পর্যালোচনা এখনও ধাপ ${D(actualStep())}-এ।` : `<b>Guided example</b> · Your review is still on step ${actualStep()}.`}</p>${control("return-review","Return to my review","back","quiet")}</div>` : ""}
         <div class="tw-banner">${old ? pill("Previous row · historical evidence","neutral","open") : pill(stepBanners[activeStep()-1],["amber","red","green"][activeStep()-1],["warn","short","tick"][activeStep()-1])}</div>
-        <div class="tw-version"><div><strong>Source version</strong><span>ITT 30.1 · Tender security</span></div><div class="tw-switch" role="group" aria-label="Source version"><button data-tw-action="original" type="button" aria-pressed="${old}">Previous row</button><button data-tw-action="amendment" type="button" aria-pressed="${!old}">Amendment 1</button></div></div>
+        <div class="tw-version"><div><strong>${T("Source version")}</strong><span>${T("ITT 30.1 · Tender security")}</span></div><div class="tw-switch" role="group" aria-label="${T("Source version")}"><button data-tw-action="original" type="button" aria-pressed="${old}">${T("Previous row")}</button><button data-tw-action="amendment" type="button" aria-pressed="${!old}">${T("Amendment 1")}</button></div></div>
         <div class="tw-evidence-line" aria-hidden="true"><svg viewBox="0 0 100 4" preserveAspectRatio="none"><path pathLength="1" d="M16 2H84"/></svg><i></i><i></i><i></i></div>
         <div class="tw-grid">${sourcePanel()}${narrow.matches ? evidencePanel()+decisionPanel() : decisionPanel()+evidencePanel()}</div></section>
-        <section class="tw-pending"><div>${icon("open")}<div><h3>Guarantee expiry</h3><p>No expiry evidence is included in this sample.</p></div></div>${pill("Unknown","neutral","open")}</section>
-        <div class="tw-end"><p class="tw-note">${state.message || "The tender is public. The guarantees and reviewer choices are fictional."}</p><div class="tw-actions">${!old ? control("scenario",state.scenario ? "Hide scenario" : "Try a scenario","change","quiet") : ""}${control("reset","Reset sample","reset","quiet")}</div></div>
+        <section class="tw-pending"><div>${icon("open")}<div><h3>${T("Guarantee expiry")}</h3><p>${T("No expiry evidence is included in this sample.")}</p></div></div>${pill("Unknown","neutral","open")}</section>
+        <div class="tw-end"><p class="tw-note">${T(state.message || "The tender is public. The guarantees and reviewer choices are fictional.")}</p><div class="tw-actions">${!old ? control("scenario",state.scenario ? "Hide scenario" : "Try a scenario","change","quiet") : ""}${control("reset","Reset sample","reset","quiet")}</div></div>
         ${scenario()}${dialog()}</div>`;
       const dlg = select(".tw-dialog");
       if (dlg) {
@@ -267,6 +271,8 @@
       state.modal=""; render(state.reviewed ? "replace" : "open-review"); announce(state.message);
     }
     const resizePanel = () => { if(!state.modal) render(); };
+    // Language switch: redraw everything in the new language.
+    const relabel = () => render();
     function destroy() {
       finishPrint();
       disposed = true;
@@ -279,6 +285,7 @@
       if (d?.open && typeof d.close === "function") d.close();
       element.removeEventListener("click",click);
       element.removeEventListener("submit",submit);
+      document.removeEventListener("tenderlens:lang",relabel);
       element.replaceChildren();
       mounts.delete(element);
     }
@@ -289,6 +296,7 @@
     window.addEventListener("afterprint",finishPrint);
     element.addEventListener("click",click);
     element.addEventListener("submit",submit);
+    document.addEventListener("tenderlens:lang",relabel);
     const api = { destroy };
     mounts.set(element,api);
     render();

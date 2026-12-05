@@ -6,35 +6,66 @@
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="TenderLens is a local static introduction to an amendment-first procurement workbench.">
   <title>TenderLens BD — Start with what changed</title>
+  <script>
+    /* Apply the saved theme and language before the first paint, so the page never flashes the wrong one. */
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem("tenderlens-theme");
+        if (theme !== "dark" && theme !== "light") theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        root.dataset.theme = theme;
+        if (localStorage.getItem("tenderlens-lang") === "bn") root.lang = "bn";
+      } catch (e) { root.dataset.theme = "light"; }
+    })();
+  </script>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
-  <script src="assets/round.js" defer></script>
-  <link rel="stylesheet" href="assets/round.css">
-  <link rel="stylesheet" href="assets/exhibit.css">
-  <link rel="stylesheet" href="assets/workspace.css">
-  <link rel="stylesheet" href="assets/tour.css">
-  <link rel="stylesheet" href="assets/pen.css">
-  <script src="assets/pen.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=r3b">
+  <script src="assets/i18n.js?v=r3b" defer></script>
+  <script src="app.js?v=r3b" defer></script>
+  <script src="assets/round.js?v=r3b" defer></script>
+  <link rel="stylesheet" href="assets/round.css?v=r3b">
+  <link rel="stylesheet" href="assets/exhibit.css?v=r3b">
+  <link rel="stylesheet" href="assets/workspace.css?v=r3b">
+  <link rel="stylesheet" href="assets/tour.css?v=r3b">
+  <link rel="stylesheet" href="assets/pen.css?v=r3b">
+  <link rel="stylesheet" href="assets/theme.css?v=r3b">
+  <script src="assets/pen.js?v=r3b" defer></script>
+  <script src="assets/prefs.js?v=r3b" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
 
   <header class="site-header">
-    <a class="brand" href="#intro" aria-label="TenderLens home">
-      <img class="brand-mark" src="assets/mark.svg" width="42" height="42" alt="">
+    <a class="brand" href="#intro" aria-label="TenderLens home" data-i18n-aria>
+      <svg class="brand-mark" viewBox="0 0 48 48" width="42" height="42" aria-hidden="true" focusable="false"><rect class="mk-bg" x="1" y="1" width="46" height="46" rx="10"/><g class="mk-fg"><path d="M9 11h19l-5 6h-9v11l-5 6z"/><path d="M39 37H20l5-6h9V20l5-6z"/><path d="m18 24 5-6h7l-5 6-5 6h-7z"/></g></svg>
       <span class="brand-name">tender<span>lens</span><small>BD</small></span>
     </a>
-    <nav class="site-nav" aria-label="Main">
+    <nav class="site-nav" aria-label="Main" data-i18n-aria>
       <ul>
-        <li><a href="#intro" data-nav="intro">Overview</a></li>
-        <li><a href="#idea" data-nav="idea">The idea</a></li>
-        <li><a href="#inside-review" data-nav="inside-review">Case files</a></li>
-        <li><a href="#workbench" data-nav="workbench">Demo case</a></li>
+        <li><a href="#intro" data-nav="intro" data-i18n>Overview</a></li>
+        <li><a href="#idea" data-nav="idea" data-i18n>The idea</a></li>
+        <li><a href="#inside-review" data-nav="inside-review" data-i18n>Case files</a></li>
+        <li><a href="#workbench" data-nav="workbench" data-i18n>Demo case</a></li>
       </ul>
     </nav>
     <div class="header-actions">
-      <span class="demo-label"><i aria-hidden="true"></i> Demo · mock output</span>
+      <span class="demo-label"><i aria-hidden="true"></i> <bdi data-i18n>Demo · mock output</bdi></span>
+      <div class="prefs">
+        <div class="lang-toggle" role="group" aria-label="Language" data-i18n-aria>
+          <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" data-lang="bn" aria-pressed="false" lang="en">BN</button>
+          <i class="lang-knob" aria-hidden="true"></i>
+        </div>
+        <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-i18n-aria>
+          <span class="th-track" aria-hidden="true">
+            <i class="th-star th-s1"></i><i class="th-star th-s2"></i><i class="th-star th-s3"></i>
+            <span class="th-knob">
+              <svg class="th-rays" viewBox="0 0 36 36" focusable="false"><g><path d="M18 2v4M18 30v4M2 18h4M30 18h4M6.7 6.7l2.8 2.8M26.5 26.5l2.8 2.8M6.7 29.3l2.8-2.8M26.5 9.5l2.8-2.8"/></g></svg>
+              <i class="th-crater"></i>
+            </span>
+          </span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -55,23 +86,23 @@
           <span class="ib-frag ib-amt ib-f7">16:30</span>
           <span class="ib-frag ib-words ib-f8">“Taka One Lakh only”</span>
         </div>
-        <p class="eyebrow"><span aria-hidden="true"></span> TENDER AMENDMENT REVIEW</p>
-        <h1 id="intro-title">A tender changed.<br><em>Start there.</em></h1>
-        <p class="intro-description">Read the amended clause beside the evidence it affects. TenderLens helps small suppliers in Bangladesh see which document to revisit before they bid.</p>
+        <p class="eyebrow"><span aria-hidden="true"></span> <bdi data-i18n>TENDER AMENDMENT REVIEW</bdi></p>
+        <h1 id="intro-title" data-i18n="hero-title">A tender changed.<br><em>Start there.</em></h1>
+        <p class="intro-description" data-i18n>Read the amended clause beside the evidence it affects. TenderLens helps small suppliers in Bangladesh see which document to revisit before they bid.</p>
         <div class="intro-actions">
-          <a class="button button-dark" href="#workbench">Try the case</a>
-          <button class="intro-guide" type="button" data-open-modal="case">Preview the amendment</button>
+          <a class="button button-dark" href="#workbench" data-i18n>Try the case</a>
+          <button class="intro-guide" type="button" data-open-modal="case" data-i18n>Preview the amendment</button>
         </div>
-        <div class="bangla-line" lang="bn">পরিবর্তনটি আগে দেখুন। সিদ্ধান্ত থাকুক মানুষের হাতে।</div>
+        <div class="bangla-line" lang="bn" data-i18n="tagline">পরিবর্তনটি আগে দেখুন। সিদ্ধান্ত থাকুক মানুষের হাতে।</div>
       </div>
 
-      <aside class="intro-side case-plate" aria-label="Public source preview, tender 1355954">
-        <div class="jacket"><span>Department of Social Services</span><span>Lot 1</span></div>
-        <div class="paper-sheet"><div class="paper-meta">TENDER 1355954 <span>AMENDMENT 01</span></div>
-        <h2>Tender security</h2><p class="clause-id">ITT 30.1 · Revised numeric amount</p>
-        <p class="old-sum"><del>Tk 1,00,000</del></p><p class="new-sum"><mark>Tk 1,15,000</mark></p>
-        <div class="margin-note"><b>Wording to review</b><span>The revised row still says “Taka One Lakh only”.</span></div>
-        </div><div class="plate-foot"><span>Public notice reconstruction</span><span>Demo · mock output</span></div>
+      <aside class="intro-side case-plate" aria-label="Public source preview, tender 1355954" data-i18n-aria>
+        <div class="jacket"><span data-i18n>Department of Social Services</span><span data-i18n>Lot 1</span></div>
+        <div class="paper-sheet"><div class="paper-meta" data-i18n="paper-meta">TENDER 1355954 <span>AMENDMENT 01</span></div>
+        <h2 data-i18n>Tender security</h2><p class="clause-id" data-i18n>ITT 30.1 · Revised numeric amount</p>
+        <p class="old-sum"><del data-i18n>Tk 1,00,000</del></p><p class="new-sum"><mark data-i18n>Tk 1,15,000</mark></p>
+        <div class="margin-note"><b data-i18n>Wording to review</b><span data-i18n>The revised row still says “Taka One Lakh only”.</span></div>
+        </div><div class="plate-foot"><span data-i18n>Public notice reconstruction</span><span data-i18n>Demo · mock output</span></div>
       </aside>
 
     </section>
@@ -79,66 +110,66 @@
     <section class="why page-shell" id="idea" aria-labelledby="why-title">
       <div class="why-marker" aria-hidden="true">✳︎</div>
       <div>
-        <p class="eyebrow">THE IDEA</p>
-        <h2 id="why-title">Which document needs a second look?</h2>
+        <p class="eyebrow" data-i18n>THE IDEA</p>
+        <h2 id="why-title" data-i18n>Which document needs a second look?</h2>
       </div>
-      <p class="why-copy">When the issuer changes the security amount, a bidder may need a new bank guarantee. Start with the issuer’s exact wording, then check the relevant amount and expiry separately.</p>
+      <p class="why-copy" data-i18n>When the issuer changes the security amount, a bidder may need a new bank guarantee. Start with the issuer’s exact wording, then check the relevant amount and expiry separately.</p>
     </section>
     <section class="case-exhibit page-shell" id="inside-review" aria-labelledby="exhibit-title">
-      <div class="exhibit-intro"><div><p class="eyebrow"><span aria-hidden="true"></span> CASE FILES</p><h2 id="exhibit-title">Inside a tender review.</h2></div><p>Inspect the changed clause, the evidence and the dates that need their own check.</p></div>
+      <div class="exhibit-intro"><div><p class="eyebrow"><span aria-hidden="true"></span> <bdi data-i18n>CASE FILES</bdi></p><h2 id="exhibit-title" data-i18n>Inside a tender review.</h2></div><p data-i18n>Inspect the changed clause, the evidence and the dates that need their own check.</p></div>
       <div id="review-collage"></div>
     </section>
-    <section class="reading-room page-shell" aria-label="Quotations about evidence and access">
+    <section class="reading-room page-shell" aria-label="Quotations about evidence and access" data-i18n-aria>
       <span class="quote-open" aria-hidden="true">“</span><div class="quote-copy"><blockquote id="case-quote">Trust, but verify.</blockquote><p><a id="case-quote-source" href="https://www.presidency.ucsb.edu/documents/remarks-signing-the-intermediate-range-nuclear-forces-treaty" target="_blank" rel="noopener noreferrer">Ronald Reagan, quoting a Russian proverb · 1987</a></p></div>
-      <div class="quote-controls" aria-label="Quotation controls"><div class="quote-dots"><button type="button" aria-label="Quote 1 of 3" aria-pressed="true" data-quote="0"></button><button type="button" aria-label="Quote 2 of 3" aria-pressed="false" data-quote="1"></button><button type="button" aria-label="Quote 3 of 3" aria-pressed="false" data-quote="2"></button></div><button class="quote-motion" id="quote-motion" type="button">Pause quotes</button></div>
+      <div class="quote-controls" aria-label="Quotation controls" data-i18n-aria><div class="quote-dots"><button type="button" aria-label="Quote 1 of 3" data-i18n-aria aria-pressed="true" data-quote="0"></button><button type="button" aria-label="Quote 2 of 3" data-i18n-aria aria-pressed="false" data-quote="1"></button><button type="button" aria-label="Quote 3 of 3" data-i18n-aria aria-pressed="false" data-quote="2"></button></div><button class="quote-motion" id="quote-motion" type="button">Pause quotes</button></div>
     </section>
   </div>
-  <section id="workbench" tabindex="-1" aria-label="Try the case" hidden><p class="page-shell">Opening the sample case…</p></section>
+  <section id="workbench" tabindex="-1" aria-label="Try the case" data-i18n-aria hidden><p class="page-shell" data-i18n>Opening the sample case…</p></section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-left">
       <span>© Sibgatul Hassen</span>
-      <a class="footer-mail" href="mailto:example@gmail.com" aria-label="Get in touch by email">
+      <a class="footer-mail" href="mailto:example@gmail.com" aria-label="Get in touch by email" data-i18n-aria>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
-        <span>Get in touch</span>
+        <span data-i18n>Get in touch</span>
       </a>
     </div>
     <div class="footer-right">
-      <a class="footer-link" href="#about-modal" data-open-modal="about">About</a>
-      <button class="footer-help" type="button" data-open-modal="help" aria-label="Help and user manual">
+      <a class="footer-link" href="#about-modal" data-open-modal="about" data-i18n>About</a>
+      <button class="footer-help" type="button" data-open-modal="help" aria-label="Help and user manual" data-i18n-aria>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.5 1.5c-1.3 1.1-2.1 1.6-2.1 3.1M12 17.1v.1"/></svg>
-        <span>Help</span>
+        <span data-i18n>Help</span>
       </button>
     </div>
   </footer>
 
   <div class="modal-backdrop" id="about-modal" data-modal="about" hidden>
     <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-describedby="about-description" tabindex="-1">
-      <button class="modal-close" type="button" aria-label="Close About dialog">×</button>
-      <p class="eyebrow"><span aria-hidden="true"></span> ABOUT TENDERLENS</p>
-      <h2 id="about-title">A clearer route into public bidding.</h2>
-      <p class="modal-lead" id="about-description">A small supplier should be able to open an amendment, find the document it affects and decide what to fix before the deadline. TenderLens keeps the source beside that decision.</p>
+      <button class="modal-close" type="button" aria-label="Close About dialog" data-i18n-aria>×</button>
+      <p class="eyebrow"><span aria-hidden="true"></span> <bdi data-i18n>ABOUT TENDERLENS</bdi></p>
+      <h2 id="about-title" data-i18n>A clearer route into public bidding.</h2>
+      <p class="modal-lead" id="about-description" data-i18n>A small supplier should be able to open an amendment, find the document it affects and decide what to fix before the deadline. TenderLens keeps the source beside that decision.</p>
       <div class="modal-notice">
         <span class="notice-mark" aria-hidden="true">✳︎</span>
-        <p><strong>Our ultimate goal</strong><br>Give first-time and small bidders a clearer way to compete for public contracts on equal terms. This work supports UN SDG Target 8.3 on the growth of small enterprises.</p>
+        <p data-i18n="about-goal"><strong>Our ultimate goal</strong><br>Give first-time and small bidders a clearer way to compete for public contracts on equal terms. This work supports UN SDG Target 8.3 on the growth of small enterprises.</p>
       </div>
-      <p class="modal-footnote">The official e-GP notice remains the source of record. The preview uses public material, and every bidder scenario is fictional.</p>
+      <p class="modal-footnote" data-i18n>The official e-GP notice remains the source of record. The preview uses public material, and every bidder scenario is fictional.</p>
     </section>
   </div>
 
   <div class="modal-backdrop" id="help-modal" data-modal="help" hidden>
     <section class="modal-panel help-panel" role="dialog" aria-modal="true" aria-labelledby="help-title" aria-describedby="help-description" tabindex="-1">
-      <button class="modal-close" type="button" aria-label="Close Help dialog">×</button>
-      <p class="eyebrow"><span aria-hidden="true"></span> A SHORT FIELD GUIDE</p>
-      <h2 id="help-title">How to use TenderLens</h2>
-      <p class="modal-lead" id="help-description">Choose your role for a short walkthrough of the case.</p>
-      <div class="help-tabs" role="tablist" aria-label="Choose a user type">
-        <button type="button" role="tab" id="tab-bidder" aria-selected="true" aria-controls="help-content" tabindex="0" data-help="bidder">Bidder</button>
-        <button type="button" role="tab" id="tab-first" aria-selected="false" aria-controls="help-content" tabindex="-1" data-help="first">First-time bidder</button>
-        <button type="button" role="tab" id="tab-consultant" aria-selected="false" aria-controls="help-content" tabindex="-1" data-help="consultant">Consultant</button>
-        <button type="button" role="tab" id="tab-reviewer" aria-selected="false" aria-controls="help-content" tabindex="-1" data-help="reviewer">Bid lead</button>
-        <button type="button" role="tab" id="tab-visitor" aria-selected="false" aria-controls="help-content" tabindex="-1" data-help="visitor">Judge / visitor</button>
+      <button class="modal-close" type="button" aria-label="Close Help dialog" data-i18n-aria>×</button>
+      <p class="eyebrow"><span aria-hidden="true"></span> <bdi data-i18n>A SHORT FIELD GUIDE</bdi></p>
+      <h2 id="help-title" data-i18n>How to use TenderLens</h2>
+      <p class="modal-lead" id="help-description" data-i18n>Choose your role for a short walkthrough of the case.</p>
+      <div class="help-tabs" role="tablist" aria-label="Choose a user type" data-i18n-aria>
+        <button type="button" role="tab" id="tab-bidder" aria-selected="true" aria-controls="help-content" tabindex="0" data-help="bidder" data-i18n>Bidder</button>
+        <button type="button" role="tab" id="tab-first" aria-selected="false" aria-controls="help-content" tabindex="-1" data-help="first" data-i18n>First-time bidder</button>
+        <button type="button" role="tab" id="tab-consultant" aria-selected="false" aria-controls="help-content" tabindex="-1" data-help="consultant" data-i18n>Consultant</button>
+        <button type="button" role="tab" id="tab-reviewer" aria-selected="false" aria-controls="help-content" tabindex="-1" data-help="reviewer" data-i18n>Bid lead</button>
+        <button type="button" role="tab" id="tab-visitor" aria-selected="false" aria-controls="help-content" tabindex="-1" data-help="visitor" data-i18n>Judge / visitor</button>
       </div>
       <div class="help-content" id="help-content" role="tabpanel" aria-labelledby="tab-bidder" tabindex="0">
         <span class="help-number" id="help-number" aria-hidden="true">01</span>
@@ -147,18 +178,18 @@
           <p id="help-content-text">Start with the case preview. Open the official notice and compare the amended row with the correction paragraph. Mark which company document would need a second look.</p>
         </div>
       </div>
-      <div class="help-steps"><span>01 · Find the change</span><span>02 · Review the source</span><span>03 · Decide the next step</span></div>
-      <p class="modal-footnote">The case preview opens from the introduction. Use the arrow keys to switch roles, or Escape to return to the page.</p>
+      <div class="help-steps"><span data-i18n>01 · Find the change</span><span data-i18n>02 · Review the source</span><span data-i18n>03 · Decide the next step</span></div>
+      <p class="modal-footnote" data-i18n>The case preview opens from the introduction. Use the arrow keys to switch roles, or Escape to return to the page.</p>
     </section>
   </div>
 
   <div class="modal-backdrop" id="case-modal" data-modal="case" hidden>
     <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="case-title" aria-describedby="case-description" tabindex="-1">
-      <button class="modal-close" type="button" aria-label="Close case preview">×</button>
-      <p class="eyebrow"><span aria-hidden="true"></span> LOT 1 · ITT 30.1</p><h2 id="case-title">Two readings in one amendment.</h2>
-      <p class="modal-lead" id="case-description">The correction paragraph and lot table support Tk 1,15,000. The revised row still spells out one lakh. A bidder can inspect both passages before choosing a working amount.</p>
-      <div class="modal-notice"><p><strong>Demo · mock output</strong><br>In the fictional bidder scenario, a Tk 1,00,000 guarantee would fall Tk 15,000 short of the Tk 1,15,000 working amount. Expiry requires its own check.</p></div>
-      <p class="modal-footnote"><a href="https://www.eprocure.gov.bd/resources/common/ViewTender.jsp?id=1355954" target="_blank" rel="noopener noreferrer">Open the official notice and amendment (new tab)</a></p>
+      <button class="modal-close" type="button" aria-label="Close case preview" data-i18n-aria>×</button>
+      <p class="eyebrow"><span aria-hidden="true"></span> <bdi data-i18n>LOT 1 · ITT 30.1</bdi></p><h2 id="case-title" data-i18n>Two readings in one amendment.</h2>
+      <p class="modal-lead" id="case-description" data-i18n>The correction paragraph and lot table support Tk 1,15,000. The revised row still spells out one lakh. A bidder can inspect both passages before choosing a working amount.</p>
+      <div class="modal-notice"><p data-i18n="case-note"><strong>Demo · mock output</strong><br>In the fictional bidder scenario, a Tk 1,00,000 guarantee would fall Tk 15,000 short of the Tk 1,15,000 working amount. Expiry requires its own check.</p></div>
+      <p class="modal-footnote"><a href="https://www.eprocure.gov.bd/resources/common/ViewTender.jsp?id=1355954" target="_blank" rel="noopener noreferrer" data-i18n>Open the official notice and amendment (new tab)</a></p>
     </section>
   </div>
   <div class="sr-only" id="live-announcer" aria-live="polite"></div>

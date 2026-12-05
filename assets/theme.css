@@ -1,0 +1,145 @@
+/* TenderLens BD · theme and language layer: dark theme, header toggles, animated logo, Bangla typography. */
+
+/* Bangla glyphs inside the two site fonts come from the bundled Noto Sans Bengali, so every heading and label renders Bangla.
+   Each alias keeps the same weight descriptors as the face it extends, so the two combine instead of competing. */
+@font-face{font-family:"Instrument Serif";src:url(fonts/bangla.woff2) format("woff2");unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC;font-display:swap}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(fonts/bangla.woff2) format("woff2");unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/bangla.woff2) format("woff2");font-weight:100 1000;unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC;font-display:swap}
+
+:root{--mark-bg:#173333;--mark-fg:#f3d54b}
+
+/* ---------- Header toggles ---------- */
+.prefs{display:flex;align-items:center;gap:8px}
+.lang-toggle{position:relative;isolation:isolate;display:inline-grid;grid-template-columns:1fr 1fr;width:80px;height:34px;padding:2px;border:1px solid var(--line);border-radius:17px;background:#eceee3;transition:background .45s,border-color .45s}
+.lang-toggle button{position:relative;z-index:1;min-width:0;height:28px;padding:0;border:0;border-radius:14px;background:none;font:700 .74rem/1 var(--sans);letter-spacing:.06em;color:var(--muted);transition:color .3s}
+.lang-toggle button:hover{color:var(--ink)}
+.lang-toggle button[aria-pressed="true"]{color:#13201f}
+.lang-knob{position:absolute;z-index:0;top:2px;left:2px;width:calc(50% - 2px);height:28px;border-radius:14px;background:var(--yellow);box-shadow:0 2px 7px -2px rgba(23,51,51,.45);transition:transform .45s cubic-bezier(.5,1.7,.45,.9)}
+.lang-toggle.is-bn .lang-knob{transform:translateX(100%)}
+.lang-toggle.is-squish .lang-knob{animation:lang-squish .45s ease}
+@keyframes lang-squish{40%{scale:1.28 .84}}
+
+.theme-toggle{min-height:34px;padding:0;border:0;border-radius:17px;background:none}
+.th-track{position:relative;display:block;width:60px;height:34px;border:1px solid var(--line);border-radius:17px;background:#eceee3;overflow:hidden;transition:background .45s,border-color .45s}
+.th-knob{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#f3d54b;box-shadow:0 2px 6px -1px rgba(120,90,0,.55);transition:transform .6s cubic-bezier(.5,1.45,.45,.9),background .45s,box-shadow .45s}
+.th-rays{position:absolute;left:-6px;top:-6px;width:36px;height:36px;overflow:visible;fill:none;stroke:#cf9a00;stroke-width:2.2;stroke-linecap:round;transition:transform .6s ease,opacity .35s}
+.th-crater{position:absolute;top:-4px;right:-4px;width:19px;height:19px;border-radius:50%;background:#0b1615;transform:scale(0);transform-origin:85% 15%;transition:transform .45s .1s ease}
+.th-star{position:absolute;width:3px;height:3px;border-radius:50%;background:#f3d54b;opacity:0;transform:scale(.2);transition:opacity .4s .2s,transform .4s .2s}
+.th-s1{left:10px;top:8px}.th-s2{left:19px;top:19px;width:2px;height:2px}.th-s3{left:8px;top:21px;width:2px;height:2px}
+.theme-toggle:hover .th-track{border-color:var(--muted)}
+
+/* ---------- Logo: colours follow the theme, with a short turn on every switch ---------- */
+.mk-bg{fill:var(--mark-bg);transition:fill .5s ease}
+.mk-fg{fill:var(--mark-fg);transition:fill .5s ease}
+.brand-mark.is-turning{animation:mark-turn .75s cubic-bezier(.45,1.4,.45,.95)}
+@keyframes mark-turn{0%{transform:rotate(0) scale(1)}45%{transform:rotate(200deg) scale(.78)}100%{transform:rotate(360deg) scale(1)}}
+
+/* ---------- Theme switch transition ---------- */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease!important}
+
+/* ---------- Header layout with the toggles ---------- */
+@media (min-width:861px) and (max-width:1180px),(max-width:560px){.header-actions .demo-label{display:none}}
+@media (max-width:1100px){.site-nav a{padding:0 9px}}
+
+/* ================= Dark theme ================= */
+html[data-theme="dark"]{color-scheme:dark;--ink:#e8efe6;--muted:#a9bcb3;--line:#2b443f;--paper:#0e1b1a;--mark-bg:#f3d54b;--mark-fg:#173333}
+/* Documents stay as light paper, like a page under a desk lamp, so their own colours keep working. */
+html[data-theme="dark"] :is(.paper-sheet,.tlx-tile:not(.tlx-amend),.tt-paper,.tt-face){--ink:#173333;--muted:#495f58;--line:#c8cec3;color:#173333}
+html[data-theme="dark"] a:focus-visible,html[data-theme="dark"] button:focus-visible,html[data-theme="dark"] [tabindex]:focus-visible{outline-color:#f3d54b}
+html[data-theme="dark"] .skip-link{background:#f3d54b;color:#13201f}
+
+html[data-theme="dark"] .lang-toggle,html[data-theme="dark"] .th-track{background:#0b1615;border-color:#355a52}
+html[data-theme="dark"] .th-knob{transform:translateX(26px) rotate(-25deg);background:#e8efe6;box-shadow:0 0 12px 1px rgba(232,239,230,.35)}
+html[data-theme="dark"] .th-rays{transform:rotate(100deg) scale(.4);opacity:0}
+html[data-theme="dark"] .th-crater{transform:scale(1)}
+html[data-theme="dark"] .th-star{opacity:1;transform:none}
+
+html[data-theme="dark"] .site-header{background:rgba(14,27,26,.9)}
+html[data-theme="dark"] .site-nav a:hover,html[data-theme="dark"] .site-nav button:hover{background:#1c3330}
+html[data-theme="dark"] .site-nav a::after{bottom:6px;height:3px}
+html[data-theme="dark"] .demo-label{border-color:#3a5752;color:#c9d8cf}
+html[data-theme="dark"] .demo-label i{background:#9fcab0}
+html[data-theme="dark"] .eyebrow>span{background:#c98b5a}
+html[data-theme="dark"] .intro h1 em{color:#9fcab0}
+html[data-theme="dark"] .bangla-line{color:#a9bfb3}
+html[data-theme="dark"] .button{background:#f3d54b;border-color:#f3d54b;color:#13201f}
+html[data-theme="dark"] .button:hover{background:#ffe36d;border-color:#ffe36d}
+html[data-theme="dark"] .case-plate{background:#10302c;border-color:#2a4d47;box-shadow:0 18px 40px -22px #000}
+html[data-theme="dark"] .why-marker{color:#d9a463}
+html[data-theme="dark"] .footer-help:hover,html[data-theme="dark"] .footer-link:hover,html[data-theme="dark"] .footer-mail:hover,html[data-theme="dark"] .intro-guide:hover{color:#e9c46a}
+html[data-theme="dark"] .site-footer{background:#0b1716}
+html[data-theme="dark"] .ib-rules{background:repeating-linear-gradient(180deg,transparent 0 27px,rgba(232,239,230,.05) 27px 28px)}
+html[data-theme="dark"] .ib-frag{color:rgba(232,239,230,.16)}
+html[data-theme="dark"] .ib-new{color:rgba(232,239,230,.28)}
+html[data-theme="dark"] .ib-old::after{background:rgba(232,239,230,.42)}
+html[data-theme="dark"] .ib-thread path{stroke:rgba(217,164,99,.55)}
+
+/* Pop-ups */
+html[data-theme="dark"] .modal-backdrop{background:rgba(0,0,0,.62)}
+html[data-theme="dark"] .modal-panel{background:#142725;box-shadow:0 22px 80px #000a}
+html[data-theme="dark"] .modal-close:hover{background:#e8efe6;color:#0e1b1a}
+html[data-theme="dark"] .modal-notice{background:rgba(243,213,75,.1);border-left-color:#c9a227}
+html[data-theme="dark"] .notice-mark,html[data-theme="dark"] .help-number{color:#e2c25a}
+html[data-theme="dark"] .help-tabs button[aria-selected="true"]{background:#e8efe6;border-color:#e8efe6;color:#0e1b1a}
+html[data-theme="dark"] .help-steps{color:#a9bcb3}
+
+/* Quotes and collage */
+html[data-theme="dark"] .quote-open{color:#e2c25a}
+html[data-theme="dark"] .quote-dots button::after{background:#6f8a80}
+html[data-theme="dark"] .quote-dots button[aria-pressed="true"]::after{background:#e8efe6;outline-color:#e8efe6}
+html[data-theme="dark"] .tlx-toggle{border-color:#5d7a70}
+html[data-theme="dark"] .tlx-toggle:hover{background:#1c3330}
+html[data-theme="dark"] .tlx-source-links span{color:#a9bcb3}
+
+/* Tutorial */
+html[data-theme="dark"] .tt{background:#142725;box-shadow:0 30px 90px #000b}
+html[data-theme="dark"] .tt-prev:hover{background:#1c3330}
+html[data-theme="dark"] .tt-dots button::after{background:#6f8a80}
+
+/* Workspace */
+html[data-theme="dark"] .tw-root{--tw-ink:#e8efe6;--tw-mid:#a9bcb3;--tw-line:#2b443f;--tw-teal:#9fcab0;--tw-paper:#142725;--tw-tint:#1a302d}
+html[data-theme="dark"] .tw-root :is(.tw-paper,.tw-report){--tw-ink:#173333;--tw-mid:#495f58;--tw-line:#c7d1ce;--tw-teal:#315b4b;color:#173333}
+html[data-theme="dark"] .tw-root .tw-demo{color:#5a4500}
+html[data-theme="dark"] .tw-root :is(.tw-btn,.tw-close):hover{background:#1f3835;border-color:#4d6b65}
+html[data-theme="dark"] .tw-root .tw-btn-primary{background:#f3d54b;border-color:#f3d54b;color:#13201f}
+html[data-theme="dark"] .tw-root .tw-btn-primary:hover{background:#ffe36d;border-color:#ffe36d;color:#13201f}
+html[data-theme="dark"] .tw-root .tw-btn-quiet:hover{background:#1c3330}
+html[data-theme="dark"] .tw-root .tw-version{background:#1a302d}
+html[data-theme="dark"] .tw-root .tw-switch{background:#0e1b1a}
+html[data-theme="dark"] .tw-root .tw-switch button{color:#b7c8bf}
+html[data-theme="dark"] .tw-root .tw-switch button:hover:not([aria-pressed="true"]){background:#24403c}
+html[data-theme="dark"] .tw-root .tw-switch button[aria-pressed="true"]{background:#e8efe6;color:#0e1b1a}
+html[data-theme="dark"] .tw-root .tw-pending{background:#172b29}
+html[data-theme="dark"] .tw-root .tw-scenario{background:#152826}
+html[data-theme="dark"] .tw-root .tw-choice:has(input:checked){background:#1d3532}
+html[data-theme="dark"] .tw-root .tw-stepper button span{border-color:#6c8379}
+html[data-theme="dark"] .tw-root .tw-stepper button:hover{background:#1a302d}
+html[data-theme="dark"] .tw-root .tw-stepper button[aria-selected="true"] span{background:#e8efe6;border-color:#e8efe6;color:#0e1b1a}
+html[data-theme="dark"] .tw-root .tw-guide{background:#1a302d;border-left-color:#9fcab0}
+html[data-theme="dark"] .tw-root :is(.tw-card,.tw-scenario) .tw-local{color:#e9b98c}
+html[data-theme="dark"] .tw-root .tw-card .tw-confirm{color:#93d1aa}
+html[data-theme="dark"] .tw-root .tw-amount-entry input{background:#0e1b1a;color:#e8efe6}
+html[data-theme="dark"] .tw-root .tw-amount-entry input[aria-invalid="true"]{border-color:#ff8f7a}
+html[data-theme="dark"] .tw-root .tw-scenario-error{color:#ff9d8a}
+html[data-theme="dark"] .tw-root .tw-evidence-line svg{color:#7fa392}
+html[data-theme="dark"] .tw-root .tw-evidence-line i{border-color:#7fa392}
+
+/* ================= Bangla typography ================= */
+/* Letter-spacing breaks Bangla conjuncts, and its tall vowel signs need more line height. */
+html[lang="bn"] body,html[lang="bn"] body *{letter-spacing:normal!important}
+html[lang="bn"] :is(h1,h2,h3,h4,blockquote,.new-sum,.old-sum,.tlx-value,.tlx-casename,.tw-figure,.tw-paper-money,.tt-new,.tt-amt){line-height:1.3!important}
+html[lang="bn"] .intro h1{font-size:clamp(40px,5.2vw,74px)}
+html[lang="bn"] :is(.ib-f3,.ib-f4,.ib-f5){display:none}
+html[lang="bn"] :is(.why h2,.modal-panel h2,.exhibit-intro h2){font-size:clamp(26px,2.8vw,40px)}
+html[lang="bn"] .paper-sheet h2{font-size:clamp(26px,2.5vw,36px)}
+html[lang="bn"] .new-sum{font-size:clamp(28px,3.3vw,44px)}
+html[lang="bn"] .quote-copy blockquote{font-size:clamp(21px,2.5vw,32px)}
+html[lang="bn"] .tlx-value{font-size:clamp(1.25rem,1.8vw,1.9rem)}
+html[lang="bn"] .tlx-amend .tlx-value{font-size:clamp(1.45rem,2.7vw,2.7rem)}
+html[lang="bn"] .tlx-casename{font-size:clamp(1.25rem,2vw,2.1rem)}
+html[lang="bn"] .tw-root .tw-title h2{font-size:clamp(2rem,4.2vw,3.5rem)}
+html[lang="bn"] .tt-slide h3{font-size:clamp(24px,3.3vw,32px)}
+html[lang="bn"] .tt-new{font-size:1.75rem}
+
+@media (prefers-reduced-motion:reduce){.brand-mark.is-turning{animation:none}}

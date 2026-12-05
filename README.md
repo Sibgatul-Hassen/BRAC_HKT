@@ -54,6 +54,7 @@ These are hypotheses to test in a pilot, not results:
   3. **Evidence replaced:** fictional Guarantee B meets the reviewed amount. Its expiry still needs its own check.
 - **Try a scenario:** enter `1,14,999` (or `১,১৪,৯৯৯`) to see **Tk 1 short**, then Reset.
 - **Case files:** review tiles that change every 2 seconds, with a pause button.
+- **Header toggles:** **EN / BN** switches the whole site, demo and tutorial included, between English and Bangla. The theme switch toggles light and dark, and the first visit follows your system setting. Both choices are remembered.
 - **Footer:** About explains the goal, and Help has a guide for each type of user.
 
 The tenders are public. Every bidder, guarantee and review choice is fictional and labelled **Demo · mock output**.
@@ -70,14 +71,14 @@ Then visit `http://localhost:8000`.
 
 ## Built with
 
-Plain HTML, CSS and JavaScript, with no framework and no build step. The fonts are self-hosted (DM Sans, Instrument Serif, Noto Sans Bengali). The page works by keyboard, respects reduced-motion settings, meets WCAG AA text contrast, and fits screens from 360 px wide.
+Plain HTML, CSS and JavaScript, with no framework and no build step. The fonts are self-hosted (DM Sans, Instrument Serif, Noto Sans Bengali). The full interface is in English and Bangla, with light and dark themes. The page works by keyboard, respects reduced-motion settings, meets WCAG AA text contrast, and fits screens from 360 px wide.
 
 Under the competition rules, backend, database, API and AI code is built only after the official build window opens on 11 December 2026 at 12:00. This mockup contains none of it.
 
 ## AI tools used (rulebook 7.2)
 
 - **Codex (OpenAI):** main builder. Wrote the HTML, CSS and JavaScript, the SVG logo and the fictional example text.
-- **Claude (Anthropic):** final reviewer. Also built the later fixes and features while Codex was unavailable on 5 December 2026: the tutorial, the header navigation, the pen pointer and the intro animation.
+- **Claude (Anthropic):** final reviewer. Also built the later fixes and features while Codex was unavailable on 5 December 2026: the tutorial, the header navigation, the pen pointer, the intro animation, the Bangla translation and the dark theme.
 - **GitHub Copilot:** first reviewer.
 - **Gemini (Google)** and **GitHub Copilot:** suggestions while the idea was being refined.
 
@@ -87,8 +88,8 @@ The product itself makes no runtime model or API calls.
 
 ```
 index.html, styles.css, app.js   landing page, header, footer, About and Help
-assets/                          collage, quotes, workspace, tutorial, pen pointer, logo, fonts
-docs/video-pitch-outline.md      outline for the 3-minute video
+assets/                          collage, quotes, workspace, tutorial, pen pointer, logo, fonts,
+                                 English/Bangla text (i18n.js), theme and toggles (theme.css, prefs.js)
 ```
 
 ## License

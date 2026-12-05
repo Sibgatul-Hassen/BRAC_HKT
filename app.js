@@ -24,6 +24,9 @@
     }
   };
   const tabs = Array.from(document.querySelectorAll("[data-help]"));
+  // Translated text when the visitor switches to Bangla (assets/i18n.js).
+  const T = (text) => (window.TL_I18N ? window.TL_I18N.tr(text) : text);
+  const digits = (text) => (window.TL_I18N ? window.TL_I18N.digits(text) : text);
 
   function selectHelp(tab) {
     tabs.forEach((item) => {
@@ -33,10 +36,14 @@
     });
     const copy = helpContent[tab.dataset.help];
     document.getElementById("help-content").setAttribute("aria-labelledby", tab.id);
-    document.getElementById("help-number").textContent = String(tabs.indexOf(tab) + 1).padStart(2, "0");
-    document.getElementById("help-content-title").textContent = copy.title;
-    document.getElementById("help-content-text").textContent = copy.text;
+    document.getElementById("help-number").textContent = digits(String(tabs.indexOf(tab) + 1).padStart(2, "0"));
+    document.getElementById("help-content-title").textContent = T(copy.title);
+    document.getElementById("help-content-text").textContent = T(copy.text);
   }
+  document.addEventListener("tenderlens:lang", () => {
+    selectHelp(tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0]);
+  });
+  if (tabs.length) selectHelp(tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0]);
 
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => selectHelp(tab));
